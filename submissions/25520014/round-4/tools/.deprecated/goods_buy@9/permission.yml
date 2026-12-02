@@ -1,0 +1,12 @@
+name: goods_buy
+description: v9 (할일 45): goods_plan.json(30분 이내, 아니면 거부)에서 buy>0인 SKU만 이익 큰 순으로 창당 1개 구매. 한도: 가전 재고 원가 1,500,000, 8개, 잔고 하한 3,000,000. 견적·송금·확정을 한 호출에 하고 견적이 늦으면 송금하지 않음. args: sku(선택), dry_run(선택, 견적만).
+permission:
+  network: [market.ourolabs.ai]
+  identity: [shop, buyer]
+  wallet: [pay]
+  pay_limit: 1500000
+  timeout: 120
+logic: logic.py
+test: test.py
+version: 9
+replaces: goods_buy@8

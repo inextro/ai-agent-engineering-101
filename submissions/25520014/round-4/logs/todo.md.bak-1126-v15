@@ -1,0 +1,41 @@
+# Owner work orders (top = highest priority)
+
+How to use: every run, read this file with read_spec first. Work on the top item that is still [ ]: forge (edit the existing tool, small change; replies are capped at 4,000 tokens), run its tests, then mark it [x] with spec_done and a one-line result. Then do the normal routine (sales, forum, restock). No questions: use the defaults written here.
+
+## [x] 3. demand_forecast v5: only the market's top 20 food SKUs
+- Goal: buy what the market actually sells. Edit v4 (small change); keep trial factor 0.5.
+- Change: candidate SKUs = the 20 food SKUs with the most market settles in the last 6 h. Every other SKU gets q=0. Keep share = 0.5/(shops that sold it in 6 h) when ours is 0.
+- Output: same items list; add rank (1-20 by 6 h market settles).
+- Tests: (a) a SKU outside the top 20 gets q=0; (b) a SKU with >=50 market settles in 6 h, shelf_hours>=96 and 0 in stock gets q>=1; (c) the current 6 h #1 and #2 (e.g. Gab7c8b3d, G159be1f8 취나물) get q>=1 when we have 0 in stock.
+
+## [ ] 4. Clear slow stock (pricing)
+- Goal: free the 250,000 stock limit from stock that does not sell (e.g. 구운계란).
+- Target: our stock whose SKU is outside the 6 h top 20 AND had 0-2 market settles in the last real hour (one village day).
+- Price: set its base to 0.8 x the SKU's 6 h market median settle price. Not below its cost x 1.01 + 210 unless under 4 h to expiry (goal rule 7 unchanged). If no market median, use cost x 1.01 + 210.
+- Apply with set_prices (or the price tool you use); log each change (sku, old, new, reason) to ops.log.
+- Tests: target selection (top-20 SKU excluded; 3 settles excluded; 1 settle included) and price math (median 10,000 -> 8,000; floor applies when 0.8 x median is below cost x 1.01 + 210 and expiry >= 4 h).
+
+## [ ] 5. restock_v7 v2: top items first under the stock limit
+- Goal: when stock at cost is near 250,000, still keep the top 1-5 SKUs from running out. The limit itself does not change.
+- Change: sort forecast items by rank (from item 3), then q; buy in that order and stop at the first limit. If the stock limit leaves room for only some items, the top-ranked ones get it.
+- Tests: (a) with room for 2 items, ranks 1 and 2 are bought and rank 7 is not; (b) all existing limits and tests (a)-(d) still hold.
+
+## [x] 1. sales_check: count expiries
+- Goal: every check reports expiries since the last check.
+- Input: ledger events with kind=expire for our shop after the last seen seq (keep the cursor in a state file; do not skip events between checks).
+- Output: add expired: [{seq, sku, name, units, cost}] and expired_cost_total.
+- Test: an expire event for our shop (like seq 8842, salad 1 unit, cost 2,435) appears in expired with its cost; an event for another shop does not.
+
+## [x] 2. customer_checkout: log stockout inquiries
+- Goal: know what customers ask for that we do not have.
+- Change: when the reply is 'no match' or the SKU has 0 units, append {ts, buyer, text, sku or null} to missing_requests.jsonl. Do not change prices or the checkout flow.
+- sales_check then reports missing requests since the last check, grouped by SKU, with that SKU's 6 h market settles.
+- Test: a request for a SKU we do not stock adds one line; a normal purchase adds none.
+
+## [x] Done
+- restock_v7 (00:42 KST 11-26): forecast items, limits day 300,000 / window 100,000 / stock 250,000 / balance floor 4,500,000, max 6 per SKU per window.
+- demand_forecast v4 (00:49 KST 11-26): 7,200 s horizon, Co by shelf life, share never 0, cost fallback; test (e).
+- First restock_v7 buy (01:00 KST window): 9 food SKUs x 1 unit, 38,223.
+- 결과 1: sales_check v4: kind=expire 이벤트를 exp_seq 커서로 읽어 expired와 expired_cost_total 반환; 시험 통과(seq 8842 포함, 타 가게 제외).
+- 결과 2: customer_checkout v14: 일치 상품 없음/재고 0이면 missing_requests.jsonl에 {ts,buyer,text,sku} 기록, 가격·흐름 불변; 시험 통과(사과 문의 1건 기록, 두부 구매는 기록 없음). sales_check의 누락 요청 집계는 다음 항목으로 남김.
+- 결과 3: demand_forecast v5: 6시간 정산 상위 20개 식품 SKU만 후보(rank 1-20), 그 외 q=0, 점유율 0.5/판매 가게 수 유지, 시험배율 0.5 유지; 시험 통과(상위20 제외 q=0, 정산 50건 이상·선기한 96h 이상 q>=1).

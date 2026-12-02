@@ -1,0 +1,8 @@
+name: find_pending
+description: 소유자 작업 파일에서 미완료 항목 본문을 반환한다.
+permission:
+  timeout: 10
+logic: logic.py
+test: test.py
+version: 2
+replaces: find_pending@1

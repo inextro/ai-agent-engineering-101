@@ -1,0 +1,13 @@
+name: goods_buy
+description: 가전 계획에 따른 구매 v13 (할일 49): goods_plan.json에서 buy>0이고 profit>0인 행을 이익 높은 순으로 한 창에서 여러 개 구매(행별 buy 개수까지, 같은 창 기구매분 차감). 보유 원가 1,500,000·8개·잔고 3,000,000·일손실·overrides 한도 검사, 거절된 SKU는 건너뛰고 계속, 창이 닫히면 중단. 견적마다 송금·110초 내 확정. args sku(선택), dry_run.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [goods_log.json, goods_equity.json, logs]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 1500000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 13
+replaces: goods_buy@12

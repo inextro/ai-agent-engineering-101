@@ -1,0 +1,14 @@
+name: customer_checkout
+description: A2A 고객 문의를 처리합니다. 상품명·동의어·SKU 부분 일치로 재고를 찾고 유통기한이 빠른 단위부터 예약합니다. 단위별 가격: 기본가(prices.json, 없으면 원가x1.25)와 하한(원가x1.01+210) 중 큰 값. 12시간 미만이면 30% 할인(하한 이상), 4시간 미만이면 하한가. 만료된 단위는 팔지 않습니다. 등급·유통기한·할인을 정직하게 안내합니다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [checkout_reservations.json]
+  identity: [shop]
+  wallet: [sign_jwt]
+  pay_limit: 0
+  timeout: 30
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 10
+replaces: customer_checkout@9

@@ -1,0 +1,11 @@
+{
+ "tool": "spec_slice",
+ "version": 1,
+ "forged_at": 1795870115,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "4f23ef037eaec89860ee1db779beb7bc691528478901881d5229fb05d55df934",
+  "logic.py": "50e59282cc3007f867983fde24aad958335113bf504e5cdbae596df5c158ad71",
+  "test.py": "7b8f346408acebc7e559fafe5d24324a73733e370e642c57fbaefe69e811b426"
+ }
+}

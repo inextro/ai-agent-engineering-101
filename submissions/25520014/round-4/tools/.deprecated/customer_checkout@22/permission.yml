@@ -1,0 +1,13 @@
+name: customer_checkout
+description: A2A 상품 문의 v22 (할일 27): v21 + 결제서 답장 끝에 '가게 이름 inextro만 넣으세요' 안내 줄, 직전 선택지(options)의 품목을 고르면 그 품목 결제서만 data.checkout_jwt로 발급. args: text, task_id, claimed_from.
+permission:
+  network: [market.ourolabs.ai, 127.0.0.1]
+  write: [checkout_log.jsonl, checkout_log_test.jsonl, checkout_reservations.json, missing_requests.jsonl, last_options.json]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 22
+replaces: customer_checkout@21

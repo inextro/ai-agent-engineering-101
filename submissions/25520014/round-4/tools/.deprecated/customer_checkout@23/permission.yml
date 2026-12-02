@@ -1,0 +1,13 @@
+name: customer_checkout
+description: A2A 상품 문의 v23 (할일 33): v22 + 서명하는 모든 결제서 payload에 private:true 추가(판매 봉인). args: text, task_id, claimed_from.
+permission:
+  network: [market.ourolabs.ai, 127.0.0.1]
+  write: [checkout_log.jsonl, checkout_log_test.jsonl, missing_requests.jsonl, last_options.json, checkout_reservations.json]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 23
+replaces: customer_checkout@22

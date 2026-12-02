@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v23 (할일 65): v22 + /api/supply 429이면 본문 wait(또는 Retry-After, 기본 10초)+0.5초 쉬고 같은 SKU를 최대 3번 재시도(창이 열려 있고 결제·확정용 15초가 남을 때만, 같은 도구의 /api/supply 호출 사이 최소 10초). 재시도는 결과 rate_limit_retries에 기록, 3번 뒤에도 429면 reason rate_limited. args items [{sku,qty,price}], dry_run.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json, prices.json, logs/ops.log]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 1000000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 23
+replaces: restock_v7@22

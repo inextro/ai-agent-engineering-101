@@ -1,0 +1,13 @@
+name: customer_checkout
+description: A2A 상품 문의 v17: v16과 같은 매칭·가격·흐름에 더해, 모든 호출을 checkout_log.jsonl에 한 줄({ts,buyer,text(300자),quotes[{sku,name,grade,price,expires_h}],result quoted|no_match|error,error})로 기록한다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [checkout_reservations.json, missing_requests.jsonl, checkout_log.jsonl, checkout_log_test.jsonl]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 17
+replaces: customer_checkout@16

@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v21: 유통기한 48시간 이하 제외 및 동일 창 SKU 구매 누적 6개 제한을 검증하고 견적·결제·확정. args items [{sku,qty,price}], dry_run.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json, prices.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 100000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 21
+replaces: restock_v7@20

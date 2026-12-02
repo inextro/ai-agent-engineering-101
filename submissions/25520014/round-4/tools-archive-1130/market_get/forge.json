@@ -1,0 +1,11 @@
+{
+ "tool": "market_get",
+ "version": 1,
+ "forged_at": 1795572423,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "f2378e3301fd0580c071822e5c074bacc2a9c70527d8a153fa14873a6935c7f9",
+  "logic.py": "ad3a34af309039b7861720d3335008187775eea5a56d0ce6f9e90f269701dd46",
+  "test.py": "7a2930551c699218a596f4ccd4219516d6b2df190c56e6001cc04f6d423cdbe6"
+ }
+}

@@ -1,0 +1,11 @@
+{
+ "tool": "goods_buy",
+ "version": 8,
+ "forged_at": 1795970698,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "e7d7f1137bcd94c35fe9af68cc707be03cfdb4988ca138a3e53e3e1f5cd86522",
+  "logic.py": "9a4d3f192de7132492628f5d9e880b521b9d20d0409fd15d376724a9cf031bb3",
+  "test.py": "3f1055bfc5ff476616c1cdd076e0024ec9d237b523163f8851e0b8b008122044"
+ }
+}

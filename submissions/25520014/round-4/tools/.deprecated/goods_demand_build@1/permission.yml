@@ -1,0 +1,10 @@
+name: goods_demand_build
+description: 할일 53: ledger_cache.jsonl, board_cache.json, Maroo 탐색기 송금으로 가전 수요를 직접 추정해 goods_demand.json({generated_kst, skus:{sku:{name,kind,sales_48h,sales_6h,median_price,median_price_6h,last_price,last_sale_kst,shops}}})을 쓴다. 상위 10개 가게와 우리 지갑으로 30,000 크레딧 이상 비가게 지갑 입금=가전 판매, 가격=(크레딧+210)/0.99, SKU는 72시간 공급 기록 중 원가<가격<=2.5x원가이고 마크업이 1.35에 가장 가까운 것. 공개 settle(금액 30,000 이상)도 직접 센다. args 없음(시험용 test_ledger, test_board, test_txs). ledger_sync 다음에 실행, 입고창 중 사용 금지.
+permission:
+  network: [explorer-testnet.maroo.io, market.ourolabs.ai]
+  write: [goods_demand.json, test_goods_demand.json]
+  identity: [shop]
+  timeout: 170
+logic: logic.py
+test: test.py
+version: 1

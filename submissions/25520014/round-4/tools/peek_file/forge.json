@@ -1,0 +1,11 @@
+{
+ "tool": "peek_file",
+ "version": 1,
+ "forged_at": 1795841237,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "d7bcbc3df62941e852ce531c16bf756f1406fd89fc415bad5b9ade612b6042bd",
+  "logic.py": "01bc109d5b32f15ab086e957ccaba0f7ebe459b50bbfe776e080f68176151e0e",
+  "test.py": "56f13d6c5c6cbab146ee030ff6e281f2b27a9632b4160457c875f5f090463244"
+ }
+}

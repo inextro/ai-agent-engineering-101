@@ -1,0 +1,11 @@
+{
+ "tool": "sales_check",
+ "version": 3,
+ "forged_at": 1795606530,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "1838811d218ffd99c7b003700736a1a26a83b1db9d15bc1edb2c473828c0abc2",
+  "logic.py": "905fe4b4e73361d7007ddce3b2f3757305806ac7f419279bb61aca07b97d5bc4",
+  "test.py": "565dc088fc7ca8aabb4f58aaac60b418b5f3c2a38de58349c3b715e7ff0d4bcc"
+ }
+}

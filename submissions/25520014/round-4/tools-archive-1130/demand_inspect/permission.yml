@@ -1,0 +1,7 @@
+name: demand_inspect
+description: 수요 기록과 수요표의 구조 및 존재 여부를 안전하게 진단한다. 인자 없음.
+permission:
+  timeout: 10
+logic: logic.py
+test: test.py
+version: 1

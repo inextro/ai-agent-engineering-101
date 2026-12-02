@@ -1,0 +1,12 @@
+name: customer_checkout
+description: 고객 상품 문의 및 비공개 결제서 v26 (할일 51): v25 + 가전 결제서에 warranty_hours 72 서명, 줄에 '보증 72시간 (고장 시 전액 환불)', 옛 '보증: 0시간' 문구 제거. 식품 변화 없음. args text, task_id, claimed_from.
+permission:
+  network: [market.ourolabs.ai, 127.0.0.1]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 26
+replaces: customer_checkout@25

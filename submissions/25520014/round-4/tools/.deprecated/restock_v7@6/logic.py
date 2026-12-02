@@ -1,0 +1,180 @@
+import httpx, json, time
+from datetime import datetime, timezone, timedelta
+DAY_LIMIT=150000; WIN_LIMIT=100000; STOCK_LIMIT=400000; BAL_FLOOR=4400000; MAXQ=6
+KST=timezone(timedelta(hours=9))
+def load(p,d):
+ try:
+  with open(p,encoding='utf-8') as f: return json.load(f)
+ except FileNotFoundError: return d
+def save(p,o):
+ with open(p,'w',encoding='utf-8') as f: json.dump(o,f,ensure_ascii=False)
+def norm(s):
+ s=str(s or '').strip().lower().rstrip('/')
+ for suf in ('/.well-known/agent-card.json','/.well-known/agent.json'):
+  if s.endswith(suf): s=s[:-len(suf)]
+ return s.rstrip('/')
+def walk(d,keys):
+ if isinstance(d,dict):
+  for k in keys:
+   if d.get(k) is not None and not isinstance(d.get(k),(dict,list)): return d[k]
+  for v in d.values():
+   x=walk(v,keys)
+   if x is not None: return x
+ return None
+def tsf(x):
+ try: return float(x)
+ except Exception:
+  try: return datetime.fromisoformat(str(x).replace('Z','+00:00')).timestamp()
+  except Exception: return None
+def day_start(now):
+ d=datetime.fromtimestamp(float(now),KST).replace(hour=0,minute=0,second=0,microsecond=0)
+ return d.timestamp()
+def spent(log,now,closes=None):
+ today=window=0; ds=day_start(now)
+ for e in log:
+  if not isinstance(e,dict) or not (e.get('tx_hash') or e.get('tx') or e.get('paid')): continue
+  t=float(e.get('t',0)); a=int(e.get('total') or e.get('paid_total') or 0)
+  if t>=ds: today+=a
+  if closes is not None and e.get('window_closes') is not None and abs(float(e['window_closes'])-float(closes))<1: window+=a
+ return today,window
+def net_today(cost,rev): return int(cost)-int(rev)
+def is_mine(e,mes,name):
+ d=e.get('data') or {}
+ sh=walk(d,('shop','seller')) if isinstance(d,dict) else None
+ if sh is None: return False
+ n=norm(sh)
+ return n in mes or n.split('/')[-1]==str(name).strip().lower()
+def rev_from(recs,mes,name,since):
+ tot=0
+ for e in recs:
+  if not isinstance(e,dict) or 'settle' not in str(e.get('kind','')).lower(): continue
+  t=tsf(e.get('ts') or e.get('t')) or 0
+  if t<since: continue
+  if is_mine(e,mes,name):
+   try: tot+=int(float(walk(e.get('data') or {},('amount','price','paid')) or 0))
+   except Exception: pass
+ return tot
+def mes_of(kit,base): return {norm(x) for x in [kit.name,getattr(kit,'shop_url',''),base+'/shop/'+str(kit.name)] if x}
+def revenue(c,base,H,kit,since):
+ mes=mes_of(kit,base); tot=0; after=0
+ for _ in range(200):
+  r=c.get(base+'/api/ledger',params={'after':after,'limit':500},headers=H)
+  if r.status_code==429:
+   time.sleep(3); continue
+  r.raise_for_status(); j=r.json()
+  recs=j if isinstance(j,list) else (j.get('records') or j.get('entries') or j.get('ledger') or [])
+  if not recs: break
+  prev=after
+  for e in recs:
+   if isinstance(e,dict):
+    try: after=max(after,int(e.get('seq',after)))
+    except Exception: pass
+  tot+=rev_from(recs,mes,kit.name,since)
+  if after<=prev: break
+ return tot
+def clean(items,kinds):
+ out=[];rej=[]
+ for it in items if isinstance(items,list) else []:
+  try: sku=str(it['sku']).strip(); q=int(it['q'])
+  except Exception: rej.append({'item':str(it)[:60],'reason':'invalid_item'}); continue
+  if kinds.get(sku)!='food': rej.append({'sku':sku,'reason':'not_food'}); continue
+  rk=it.get('rank')
+  try: rk=int(rk) if rk is not None else None
+  except Exception: rk=None
+  if rk is not None and rk<=10:
+   tgt=5 if int(it.get('settles_6h') or 0)>=50 else 3
+   q=max(0,tgt-int(it.get('stock') or 0))
+  if q<1: continue
+  out.append(dict(it,sku=sku,q=min(q,MAXQ),rank=rk))
+ out.sort(key=lambda x:(x['rank'] if x.get('rank') else 99,-x['q'])); return out,rej
+def plan(items,bal,net,win,stock,wl=WIN_LIMIT):
+ if bal<BAL_FLOOR: return [],'balance_below_floor'
+ buys=[];why=None
+ for it in items:
+  tot=int(float(it.get('cost') or 0)*it['q'])
+  if win+tot>wl: why='window_limit';break
+  if net+tot>DAY_LIMIT: why='daily_limit';break
+  if stock+tot>STOCK_LIMIT: why='stock_limit';break
+  if bal-tot<BAL_FLOOR: why='balance_after_below_floor';break
+  win+=tot;net+=tot;stock+=tot;buys.append(it)
+ return buys,why
+def kinds_of(cat):
+ m={}
+ lst=cat if isinstance(cat,list) else (cat.get('items') or cat.get('skus') or cat.get('catalog') or []) if isinstance(cat,dict) else []
+ if isinstance(lst,dict): lst=[dict(v,sku=k) if isinstance(v,dict) else {'sku':k} for k,v in lst.items()]
+ for e in lst:
+  if isinstance(e,dict) and e.get('sku'): m[e['sku']]=e.get('kind')
+ return m
+def run(args,kit):
+ t0=time.time(); items=args.get('items')
+ if kit.testing and isinstance(args.get('test_ledger'),list):
+  mes=mes_of(kit,'https://market.ourolabs.ai')
+  return {'revenue_today':rev_from(args['test_ledger'],mes,kit.name,float(args.get('since',0)))}
+ if not isinstance(items,list) or not items: return {'status':'rejected','reason':'items_required'}
+ if kit.testing:
+  its,rej=clean(items,args.get('test_kinds',{}))
+  net=net_today(args.get('test_cost',0),args.get('test_rev',0))
+  buys,why=plan(its,float(args.get('test_balance',9e6)),net,0,int(args.get('test_stock',0)),float(args.get('test_window',WIN_LIMIT)))
+  return {'status':'dry_run','buys':[(b['sku'],b['q']) for b in buys],'rejected':rej,'cut':why,'net':net,'room':DAY_LIMIT-net,'paid':0}
+ try:
+  log=load('restock_log.json',[])
+  if not isinstance(log,list): raise ValueError('invalid log')
+ except Exception as ex: return {'status':'rejected','reason':'log_unreadable','detail':str(ex),'alert':'tool_error'}
+ base=kit.market.rstrip('/'); H={'authorization':'Bearer '+kit.token('shop'),'content-type':'application/json'}
+ with httpx.Client(timeout=20) as c:
+  try:
+   ch=c.get(base+'/api/chain'); ch.raise_for_status(); cw=int(ch.json().get('credit_wei',10**15))
+   r=c.post('https://rpc-testnet.maroo.io',json={'jsonrpc':'2.0','id':1,'method':'eth_getBalance','params':[kit.address('shop'),'latest']}); r.raise_for_status(); bal=int(r.json()['result'],16)//cw
+   r=c.get(base+'/api/inventory',headers=H); r.raise_for_status(); inv=r.json(); units=inv['units'] if isinstance(inv,dict) else inv
+   stock=sum(int(u.get('cost') or 0) for u in units)
+   r=c.get(base+'/api/catalog',headers=H); r.raise_for_status(); kinds=kinds_of(r.json())
+  except Exception as ex: return {'status':'rejected','reason':'read_error','detail':str(ex)[:200],'alert':'tool_error'}
+  if bal<BAL_FLOOR: return {'status':'rejected','reason':'balance_below_floor','balance':bal,'alert':'balance_floor'}
+  its,rej=clean(items,kinds); cost_today,_=spent(log,time.time())
+  try: rev=revenue(c,base,H,kit,day_start(time.time())); rev_err=None
+  except Exception as ex: rev=0; rev_err=str(ex)[:100]
+  net=net_today(cost_today,rev)
+  if args.get('dry_run'):
+   buys,why=plan(its,bal,net,0,stock); return {'status':'dry_run','buys':[(b['sku'],b['q']) for b in buys],'rejected':rej,'cut':why,'balance':bal,'cost_today':cost_today,'revenue_today':rev,'net_today':net,'rev_err':rev_err,'stock_cost':stock,'paid':0}
+  try:
+   r=c.get(base+'/api/restock'); r.raise_for_status(); w=r.json()
+   off=float(w.get('now',time.time()))-time.time()
+   if not w.get('open'):
+    wait=float(w.get('opens_at',0) or 0)-(time.time()+off)
+    if wait<=0 or wait>25: return {'status':'rejected','reason':'window_closed','opens_at':w.get('opens_at')}
+    time.sleep(wait+1); r=c.get(base+'/api/restock'); w=r.json()
+    if not w.get('open'): return {'status':'rejected','reason':'window_closed'}
+   closes=w.get('closes_at')
+  except Exception as ex: return {'status':'rejected','reason':'window_error','detail':str(ex)[:200],'alert':'tool_error'}
+  _,win=spent(log,time.time(),closes); results=[]; first=True
+  for it in its:
+   if time.time()-t0>120: results.append({'sku':it['sku'],'status':'skipped_time'}); break
+   if not first: time.sleep(10)
+   first=False; sku=it['sku']; qty=it['q']
+   try:
+    r=c.post(base+'/api/supply',json={'sku':sku,'qty':qty},headers=H); tq=time.time()
+    if r.status_code!=402: results.append({'sku':sku,'status':'no_quote','http':r.status_code}); continue
+    q=r.json(); total=int(q['total']); pay=q['pay']
+   except Exception as ex: results.append({'sku':sku,'status':'quote_error','detail':str(ex)[:150]}); continue
+   cut=None
+   if win+total>WIN_LIMIT: cut='window_limit'
+   elif net+total>DAY_LIMIT: cut='daily_limit'
+   elif stock+total>STOCK_LIMIT: cut='stock_limit'
+   elif bal-total<BAL_FLOOR: cut='balance_after_below_floor'
+   if cut: results.append({'sku':sku,'status':'cut','reason':cut,'alert':cut}); break
+   try: tx=kit.pay(pay['to'],int(pay['wei']),pay.get('data') or '0x',role='shop')
+   except Exception as ex: results.append({'sku':sku,'status':'pay_failed','detail':str(ex)[:200],'alert':'tool_error'}); break
+   tx=tx if isinstance(tx,str) else str(tx.get('tx_hash') if isinstance(tx,dict) else tx)
+   entry={'t':int(time.time()),'sku':sku,'qty':qty,'total':total,'tx_hash':tx,'window_closes':closes,'confirmed':False,'quote':q.get('quote'),'mu':it.get('mu'),'cr':it.get('cr')}
+   log.append(entry); save('restock_log.json',log)
+   win+=total; net+=total; stock+=total; bal-=total; ok=False
+   while time.time()-tq<110:
+    try:
+     rc=c.post(base+'/api/supply',json={'quote':q.get('quote'),'tx_hash':tx},headers=H)
+     if rc.status_code==200:
+      entry['confirmed']=True; save('restock_log.json',log); ok=True; break
+    except Exception: pass
+    time.sleep(4)
+   results.append({'sku':sku,'q':qty,'total':total,'mu':it.get('mu'),'cr':it.get('cr'),'status':'ok' if ok else 'unconfirmed','tx_hash':tx})
+   if not ok: break
+  return {'status':'done','results':results,'rejected':rej,'balance_est':bal,'net_today':net,'revenue_today':rev,'rev_err':rev_err,'win_spent':win}

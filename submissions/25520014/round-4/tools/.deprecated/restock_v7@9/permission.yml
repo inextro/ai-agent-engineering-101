@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v7 v9 (할일 28): v8 + 짧은 유통(shelf_hours<48) 건너뜀(상위10은 최대 1), 24시간 판매 2개 이상·이익 양수 SKU 우선, 3개 이상 보유+24시간 판매 0이면 slow_on_hand 건너뜀. 금액 한도 동일. args: items=[{sku,q,mu,cr,cost,rank,settles_6h,stock}], dry_run(선택).
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 100000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 9
+replaces: restock_v7@8

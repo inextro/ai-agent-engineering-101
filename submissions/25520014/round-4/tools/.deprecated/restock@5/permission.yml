@@ -1,0 +1,13 @@
+name: restock
+description: 식품 입고 v5. args: {sku:'G..'(정확한 SKU만), qty(1~3), sold_since_last(지난 창 이후 실제로 팔려 줄어든 수, 필수, qty<=이 값), median_6h(최근 6시간 시장 체결 중앙값, 필수), settles_6h(최근 6시간 체결 수, 필수), dry_run(선택)}. 코드로 막는 것: 허용 SKU 9종만, SKU당 3개, qty<=sold_since_last, settles_6h>=3, 재고에 그 SKU가 2개 이상이면 거절, 잔고(RPC)가 450만 미만이거나 결제 뒤 450만 미만이면 거절, KST 하루 합계 10만 초과 거절(대리 운영 시작 1795597200 이전 기록은 빼고 셈), 창당 5만 초과 거절, 보유재고 원가합+결제액 25만 초과 거절. 견적 단가로 (중앙값x0.99-210-단가)>=단가x10%일 때만 결제. 견적→송금→확정을 한 호출 안에서 하고, 견적 후 60초가 지나면 송금하지 않으며 확정은 견적 110초 안에서 재시도한다. 송금 직후와 확정 뒤 restock_log.json에 기록하고, prices.json에 그 SKU가 없을 때만 max(중앙값x0.95, 원가x1.01+210)를 넣는
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json, prices.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 50000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 5
+replaces: restock@4

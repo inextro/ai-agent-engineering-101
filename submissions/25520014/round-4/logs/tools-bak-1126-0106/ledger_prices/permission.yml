@@ -1,0 +1,11 @@
+name: ledger_prices
+description: 원장(/api/ledger)을 after=<마지막 seq>&limit=500으로 끝까지 페이지를 넘겨 전부 읽고, 정산(settle) 기록에서 SKU별 판매가(data.amount) 중앙값·건수·최근가와 우리 가게 판매 수(mine, 가게 이름 또는 kit.shop_url로 비교)와 우리 판매 목록(mine_list)을 계산합니다. args: {skus (선택, SKU 목록), since (선택, 이 시각 이후 기록만)}. 기록 종류별 개수, 읽은 총 건수(total)·마지막 seq(last_seq)·페이지 수, 정산 기록 예시 1건(가장 최근)도 함께 반환합니다.
+permission:
+  network: [market.ourolabs.ai]
+  identity: [shop]
+  pay_limit: 0
+  timeout: 150
+logic: logic.py
+test: test.py
+version: 3
+replaces: ledger_prices@2

@@ -1,0 +1,13 @@
+name: goods_buy
+description: 가전 1개 구매. 규칙 3에 따라 잔고 3,000,000 이상, 가전 보유 최대 4개, 총 원가 1,500,000 이하, 개당 460,000 이하, 창당 1개와 day_loss_stop을 검사한다. args: sku, median, dry_run.
+permission:
+  network: [market.ourolabs.ai]
+  write: [sales_check_state.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 600000
+  timeout: 120
+logic: logic.py
+test: test.py
+version: 4
+replaces: goods_buy@3

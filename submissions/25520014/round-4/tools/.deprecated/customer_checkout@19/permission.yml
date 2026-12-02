@@ -1,0 +1,13 @@
+name: customer_checkout
+description: A2A 상품 문의 v19 (할일 17): v18 + 주 명사(생수, 둥굴레차, 총각김치 등)가 재고 상품명에 있으면 용량·브랜드 단어가 달라도 결제서 1건. 주 명사가 재고에 전혀 없으면 결제서 없이 'none' + 비슷한 상품. checkout_jwt는 항상 문자열 1개, 나머지는 data.options. 모든 호출 checkout_log.jsonl 기록. args: text, task_id, claimed_from.
+permission:
+  network: [market.ourolabs.ai]
+  write: [checkout_log.jsonl, checkout_log_test.jsonl, checkout_reservations.json, missing_requests.jsonl]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 19
+replaces: customer_checkout@18

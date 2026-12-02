@@ -1,0 +1,13 @@
+name: restock
+description: 식품 입고. args: {items:[{keyword:'계란'|sku:'G..', qty:2, category_hint(선택)}], dry_run(선택, true면 SKU 해석만), max_total(건당 최대 결제 크레딧, 기본 150000), markup(기본 1.25)}. 창이 90초 안에 열리면 기다렸다가, SKU마다 POST /api/supply 견적(10초 간격, 429면 wait 후 재시도) → 견적의 pay 그대로 송금 → 즉시 {quote, tx_hash} 확정을 한 호출 안에서 수행. 견적 120초 안에 확정할 시간이 없으면 송금하지 않음. 성공하면 prices.json에 판매가(원가 기준 이윤 포함)를 기록하고 restock_log.json에 남깁니다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [restock_log.json, prices.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 200000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 3
+replaces: restock@2

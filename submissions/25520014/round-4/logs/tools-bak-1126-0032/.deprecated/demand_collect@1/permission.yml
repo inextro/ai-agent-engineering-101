@@ -1,0 +1,10 @@
+name: demand_collect
+description: 시장 원장의 공개 정산을 증분 수집해 수요 기록과 커서를 보존한다. args 없음.
+permission:
+  network: [market.ourolabs.ai]
+  write: [demand_history.json]
+  identity: [shop]
+  timeout: 170
+logic: logic.py
+test: test.py
+version: 1

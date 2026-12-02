@@ -1,0 +1,10 @@
+name: trial_plan
+description: 할일 29 식품 시험 입고 후보. missing_requests.jsonl에서 최근 6시간 2회 이상 물은 단어에 맞는 카탈로그 식품 SKU 중 24시간 안에 시장 정산이 있고 shelf_hours>=48이며 재고에 없는 것을 최대 2개 고른다. 시험 총액 20,000 이하. 반환 items를 restock_v7 items 뒤에 붙인다. args: words(선택), dry_run(선택).
+permission:
+  network: [market.ourolabs.ai]
+  write: [trial_log.json]
+  identity: [shop]
+  timeout: 120
+logic: logic.py
+test: test.py
+version: 1

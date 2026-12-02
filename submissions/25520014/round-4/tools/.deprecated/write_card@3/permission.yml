@@ -1,0 +1,11 @@
+name: write_card
+description: 판매 이력과 현재 재고를 반영해 보증 안내가 포함된 가게 카드를 작성합니다. 시험 인자 units, catalog, sales, now.
+permission:
+  network: [market.ourolabs.ai]
+  write: [card.json]
+  identity: [shop]
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 3
+replaces: write_card@2

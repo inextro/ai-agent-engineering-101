@@ -1,0 +1,11 @@
+{
+ "tool": "clear_slow",
+ "version": 8,
+ "forged_at": 1795875320,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "7e35479089ba994bed82d3d8ae66bbdcee7b40c4bf99fcc294918931be97524c",
+  "logic.py": "d159ebf8c31728092925be00cb849ada29578821435d1d3e2ebcb867e83728fc",
+  "test.py": "643d7c0d8fd5c49d83e77726dfcdf1270fc85c55065e868f10560af20c4f3608"
+ }
+}

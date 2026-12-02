@@ -1,0 +1,217 @@
+{
+ "read_market_docs": {
+  "uses": 96,
+  "fails": 0,
+  "last": 1796021497
+ },
+ "restock": {
+  "uses": 23,
+  "fails": 0,
+  "last": 1795620363
+ },
+ "customer_checkout": {
+  "uses": 1650,
+  "fails": 7,
+  "last": 1796188971
+ },
+ "write_card": {
+  "uses": 25,
+  "fails": 0,
+  "last": 1796177728
+ },
+ "market_get": {
+  "uses": 232,
+  "fails": 0,
+  "last": 1796022773
+ },
+ "inventory_counts": {
+  "uses": 164,
+  "fails": 0,
+  "last": 1796176286
+ },
+ "ledger_prices": {
+  "uses": 29,
+  "fails": 0,
+  "last": 1795983850
+ },
+ "forum_post": {
+  "uses": 3,
+  "fails": 0,
+  "last": 1795601636
+ },
+ "forum_promo": {
+  "uses": 1519,
+  "fails": 0,
+  "last": 1796031867
+ },
+ "set_prices": {
+  "uses": 33,
+  "fails": 0,
+  "last": 1795961064
+ },
+ "inventory_report": {
+  "uses": 68,
+  "fails": 0,
+  "last": 1796031816
+ },
+ "board_rank": {
+  "uses": 35,
+  "fails": 0,
+  "last": 1796021844
+ },
+ "sales_check": {
+  "uses": 1357,
+  "fails": 0,
+  "last": 1796031848
+ },
+ "source_view": {
+  "uses": 671,
+  "fails": 0,
+  "last": 1796190684
+ },
+ "unit_prices": {
+  "uses": 99,
+  "fails": 2,
+  "last": 1796028350
+ },
+ "demand_collect": {
+  "uses": 1533,
+  "fails": 1,
+  "last": 1796031089
+ },
+ "ops_log": {
+  "uses": 628,
+  "fails": 1,
+  "last": 1796031683
+ },
+ "note_rewrite": {
+  "uses": 403,
+  "fails": 0,
+  "last": 1796028590
+ },
+ "demand_inspect": {
+  "uses": 1,
+  "fails": 0,
+  "last": 1795620429
+ },
+ "village_source": {
+  "uses": 6,
+  "fails": 0,
+  "last": 1795620491
+ },
+ "demand_forecast": {
+  "uses": 795,
+  "fails": 0,
+  "last": 1796031830
+ },
+ "restock_v7": {
+  "uses": 763,
+  "fails": 0,
+  "last": 1796031833
+ },
+ "read_spec": {
+  "uses": 1701,
+  "fails": 0,
+  "last": 1796190663
+ },
+ "spec_done": {
+  "uses": 64,
+  "fails": 0,
+  "last": 1796166620
+ },
+ "clear_slow": {
+  "uses": 32,
+  "fails": 2,
+  "last": 1795948705
+ },
+ "next_window": {
+  "uses": 3839,
+  "fails": 0,
+  "last": 1796190666
+ },
+ "peek_file": {
+  "uses": 438,
+  "fails": 0,
+  "last": 1796190356
+ },
+ "trial_plan": {
+  "uses": 9,
+  "fails": 0,
+  "last": 1795869928
+ },
+ "spec_slice": {
+  "uses": 135,
+  "fails": 0,
+  "last": 1796030052
+ },
+ "goods_buy": {
+  "uses": 215,
+  "fails": 0,
+  "last": 1796050146
+ },
+ "price_engine": {
+  "uses": 220,
+  "fails": 0,
+  "last": 1796031861
+ },
+ "price_rules_set": {
+  "uses": 1,
+  "fails": 0,
+  "last": 1795884562
+ },
+ "routine": {
+  "uses": 14,
+  "fails": 0,
+  "last": 1795927850
+ },
+ "checkout_snapshot": {
+  "uses": 1,
+  "fails": 0,
+  "last": 1795930359
+ },
+ "food_floor": {
+  "uses": 130,
+  "fails": 0,
+  "last": 1796031812
+ },
+ "card_goods_line": {
+  "uses": 1,
+  "fails": 0,
+  "last": 1796000834
+ },
+ "stock_planner": {
+  "uses": 52,
+  "fails": 0,
+  "last": 1796031843
+ },
+ "warranty_refund": {
+  "uses": 41,
+  "fails": 0,
+  "last": 1796031853
+ },
+ "ledger_sync": {
+  "uses": 13,
+  "fails": 0,
+  "last": 1796031825
+ },
+ "goods_demand_build": {
+  "uses": 13,
+  "fails": 1,
+  "last": 1796031497
+ },
+ "shift": {
+  "uses": 651,
+  "fails": 1,
+  "last": 1796190702
+ },
+ "find_pending": {
+  "uses": 166,
+  "fails": 0,
+  "last": 1796173710
+ },
+ "inspect_stock": {
+  "uses": 2,
+  "fails": 0,
+  "last": 1796177364
+ }
+}

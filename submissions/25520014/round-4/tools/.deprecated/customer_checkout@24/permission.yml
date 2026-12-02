@@ -1,0 +1,13 @@
+name: customer_checkout
+description: 고객 상품 문의 및 비공개 결제서. 식품 4시간 이상 원가 1.05배+210 하한, 가전 보관료 포함 하한 적용. args text, task_id, claimed_from.
+permission:
+  network: [market.ourolabs.ai, 127.0.0.1]
+  write: [checkout_log.jsonl, checkout_log_test.jsonl, missing_requests.jsonl, last_options.json, checkout_reservations.json]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 24
+replaces: customer_checkout@23

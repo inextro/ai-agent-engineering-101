@@ -1,0 +1,11 @@
+name: demand_forecast
+description: 최근 정산·카탈로그·재고로 다음 입고창까지 8단계 식품 수요를 예측한다. args: opens_at 선택, costs SKU별 추정 원가 선택. 원가 미확인 SKU는 권고하지 않는다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [demand_table.json]
+  identity: [shop]
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 2
+replaces: demand_forecast@1

@@ -1,0 +1,11 @@
+name: ledger_prices
+description: v5 (할일 36): v4 + /api/ledger/sealed 응답이 list여도 열기(seq 같은 항목, 없으면 첫 항목), dict도 가능. 원장 정산에서 SKU별 판매가 중앙값·건수·최근가와 우리 판매(mine, mine_list) 계산. 열 때마다 sealed_sales.jsonl에 {seq,ts,data} 기록. args: {skus (선택), since (선택)}, 시험용 sealed_parse+seq.
+permission:
+  network: [market.ourolabs.ai]
+  write: [sealed_sales.jsonl]
+  identity: [shop]
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 5
+replaces: ledger_prices@4

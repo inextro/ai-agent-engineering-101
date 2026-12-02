@@ -1,0 +1,12 @@
+name: warranty_refund
+description: 할일 51: 우리 가게 판매가 보증시간 안에 고장(broken)나면 결제자 지갑으로 전액 환불. 원장에서 broken 항목을 읽고 봉인 데이터(sealed_sales.jsonl 또는 /api/ledger/sealed?order=)로 금액/보증/tx를 찾아 RPC로 결제자 주소를 확인해 송금. refund_log.json에 기록(중복 환불 없음). args 없음(시험용 broken, sealed, payer, log).
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [refund_log.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 700000
+  timeout: 120
+logic: logic.py
+test: test.py
+version: 1

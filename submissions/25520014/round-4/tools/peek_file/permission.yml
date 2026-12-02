@@ -1,0 +1,7 @@
+name: peek_file
+description: 내 디렉터리의 파일 끝 n줄(기본 5)과 전체 줄 수를 돌려준다. args: path, n(선택), max_chars(선택, 기본 3000). 읽기 전용.
+permission:
+  timeout: 20
+logic: logic.py
+test: test.py
+version: 1

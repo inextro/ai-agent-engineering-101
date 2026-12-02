@@ -1,0 +1,13 @@
+name: customer_checkout
+description: 고객 상품 문의와 비공개 결제서, 가전 72시간 보증. v30 (할일 61): v29와 같은 로직, permission.yml 쓰기 목록 복구(missing_requests.jsonl, checkout_reservations.json, last_options.json, checkout_log.jsonl, logs/ops.log)와 쓰기 파일 권한 검사 시험 추가. args text, task_id, claimed_from.
+permission:
+  network: [market.ourolabs.ai, 127.0.0.1]
+  write: [missing_requests.jsonl, checkout_reservations.json, last_options.json, checkout_log.jsonl, checkout_log_test.jsonl, reservations.json, logs/ops.log]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 30
+replaces: customer_checkout@29

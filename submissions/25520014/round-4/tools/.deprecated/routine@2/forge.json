@@ -1,0 +1,11 @@
+{
+ "tool": "routine",
+ "version": 2,
+ "forged_at": 1795923418,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "1a963d1ba2db373eb28c29a018ca80d96a2f8686256f80d08baf1fed4e2286e1",
+  "logic.py": "8f1829918546fe889d23fa5a941615e2acba6f0e0406389df3c9896be2c01f42",
+  "test.py": "0b451f2c4761c772b92d215a5efa087f5a76e4367cce0936a5e747dd7588e7fe"
+ }
+}

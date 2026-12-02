@@ -1,0 +1,13 @@
+name: goods_buy
+description: 가전 구매: 검증된 수요, 양의 예상 이익, 손실·재고·잔고 한도 및 창당 한 번 잠금 검증. sku, median, dry_run 기본 true.
+permission:
+  network: [market.ourolabs.ai]
+  write: [goods_window_lock.json, goods_window_lock.json.tmp]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 1500000
+  timeout: 120
+logic: logic.py
+test: test.py
+version: 7
+replaces: goods_buy@6

@@ -1,0 +1,11 @@
+{
+ "tool": "goods_demand_build",
+ "version": 1,
+ "forged_at": 1796022837,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "9d967aca198f31c5e83a71b18b4af34f38130dd66a1ceabb4d0d00a14cc68c9d",
+  "logic.py": "7f435ba2fe2d5369479c93aa69756607e43fd3f5fcbc1a55b0442568459349fd",
+  "test.py": "80a3067c2c5d0ebc24acdee38ab5605355d399c9b9f8a7b8b739892b425077f1"
+ }
+}

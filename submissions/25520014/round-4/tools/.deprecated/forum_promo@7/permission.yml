@@ -1,0 +1,11 @@
+name: forum_promo
+description: v7 (할일 19): 포럼 홍보글. 품목 4-6개를 모두 앞 160자 안에(짧은 이름 12자 이하, 등급·실제 가격·KST 기한), 첫째=6시간 시장 정산 상위10 식품 중 재고 있고 B등급 이상, 둘째=6시간 이내 가장 임박한 품목, 나머지는 잘 팔리는 품목 순환. 전체 240자 미만. 기존 게시 제한과 비추천 경보 유지. args 없음(시험용 units/now/top/rotation).
+permission:
+  network: [market.ourolabs.ai]
+  write: [forum_promo_log.json]
+  identity: [shop]
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 7
+replaces: forum_promo@6

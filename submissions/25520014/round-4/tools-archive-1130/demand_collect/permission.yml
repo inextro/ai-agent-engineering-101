@@ -1,0 +1,11 @@
+name: demand_collect
+description: v5 (할일 36): v4 + /api/ledger/sealed 응답이 list여도 열기(seq 같은 항목, 없으면 첫 항목), dict도 가능. 열 때마다 sealed_sales.jsonl에 {seq,ts,data} 기록. args 없음(시험용 sealed_parse+seq).
+permission:
+  network: [market.ourolabs.ai]
+  write: [demand_history.json, demand_history.json.tmp, sealed_sales.jsonl]
+  identity: [shop]
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 5
+replaces: demand_collect@4

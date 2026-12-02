@@ -1,0 +1,11 @@
+name: forum_promo
+description: v14 (할일 57): 포럼 홍보. 가격은 prices.json(price_engine)의 price/units/floor만 사용(30분 넘게 오래되면 원가x1.25, floor 미만 금지). 실제 재고·등급·기한 확인, 임박 품목 배치. args 없음(시험용 units/prices/now/rotation/top/fake429).
+permission:
+  network: [market.ourolabs.ai]
+  write: [forum_promo_log.json]
+  identity: [shop]
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 14
+replaces: forum_promo@13

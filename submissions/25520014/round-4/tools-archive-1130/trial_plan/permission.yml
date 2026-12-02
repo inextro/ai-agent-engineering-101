@@ -1,0 +1,11 @@
+name: trial_plan
+description: v3 (할일 33): v2 + 우리 가게의 봉인 정산({order,shop,sealed})을 sealed_sales.jsonl 캐시 또는 GET /api/ledger/sealed?seq=n 으로 열어 24시간 판매에 포함. 다른 가게 봉인은 건너뜀. 식품 시험 입고 후보 + 생활용품 시험 1개. args: words, dry_run, 시험용 test_cat/test_asks/test_sold/test_med/test_onhand/test_tlog.
+permission:
+  network: [market.ourolabs.ai]
+  write: [trial_log.json, sealed_sales.jsonl]
+  identity: [shop]
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 3
+replaces: trial_plan@2

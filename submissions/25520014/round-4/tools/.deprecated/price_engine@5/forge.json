@@ -1,0 +1,11 @@
+{
+ "tool": "price_engine",
+ "version": 5,
+ "forged_at": 1796028463,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "43b67b15778644d96071a9b87db292bd45e2ed803f20c9d29f46a98f0fda1868",
+  "logic.py": "1513058f2a94915c98306b9bf3d4392adc8d5638a814a178b872ad0d41360a74",
+  "test.py": "c42887d17790ac1864eb3fd9db955a4b646854daf0896d70f70fb394f13a88a8"
+ }
+}

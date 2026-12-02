@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v7 v12 (할일 33): v11 + 우리 가게의 봉인된 정산({order,shop,sealed})을 sealed_sales.jsonl 캐시 또는 GET /api/ledger/sealed?seq=n 으로 열어 오늘 매출과 24시간 판매에 포함. args: items, dry_run.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json, trial_log.json, sealed_sales.jsonl]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 100000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 12
+replaces: restock_v7@11

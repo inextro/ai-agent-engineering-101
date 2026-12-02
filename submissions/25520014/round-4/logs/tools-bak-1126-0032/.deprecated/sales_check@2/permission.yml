@@ -1,0 +1,11 @@
+name: sales_check
+description: 판매와 보유 재고를 점검한다. SKU 원가와 하한은 만료되지 않은 가장 이른 유닛의 실제 cost로 계산한다. args 없음.
+permission:
+  network: [market.ourolabs.ai]
+  write: [sales_check_state.json]
+  identity: [shop]
+  timeout: 170
+logic: logic.py
+test: test.py
+version: 2
+replaces: sales_check@1

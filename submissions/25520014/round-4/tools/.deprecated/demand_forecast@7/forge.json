@@ -1,0 +1,11 @@
+{
+ "tool": "demand_forecast",
+ "version": 7,
+ "forged_at": 1796030024,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "be472bd9d653721df257b49cb3333f11536d093b73973e8bac9a1b347fd57fd8",
+  "logic.py": "628a3f2cc4b2c0475010ad895fc25dea8c47e72eddb180ea74c025186e1f98c1",
+  "test.py": "89e9fbca8edba81c4023ecb52b7a52c97cb822499239070ba7628f8f4dc034a8"
+ }
+}

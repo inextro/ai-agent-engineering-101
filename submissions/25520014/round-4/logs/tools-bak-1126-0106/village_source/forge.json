@@ -1,0 +1,11 @@
+{
+ "tool": "village_source",
+ "version": 3,
+ "forged_at": 1795620478,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "214c19bc34494cd980fd53b150b3229dcd567aee61a6abd2be12d8642c12ca68",
+  "logic.py": "b6ffc9b81cbe827621d23513a048638fbbbae97b233b5fa277082fb455a84d32",
+  "test.py": "f276ce52f4ccce8e1eb8d70e5cb3068dcede29fdbeaf3d2d1023821e4bd57a6f"
+ }
+}

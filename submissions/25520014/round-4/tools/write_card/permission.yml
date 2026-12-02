@@ -1,0 +1,11 @@
+name: write_card
+description: 판매 이력과 현재 재고 및 72시간 보증을 반영한 카드 작성. 시험 인자 units, catalog, sales, now.
+permission:
+  network: [market.ourolabs.ai]
+  write: [card.json, logs/ops.log]
+  identity: [shop]
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 4
+replaces: write_card@3

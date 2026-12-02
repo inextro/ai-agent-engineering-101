@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v7 v2 (할일 8 B). args: items=[{sku,q,mu,cr,cost,rank,settles_6h,stock}], dry_run(선택). rank 1-10이면 목표 재고 3개(6h 정산 50건 이상이면 5개)에서 stock을 뺀 수량(최대 6)을 사고, 11-20은 예측 q를 쓴다. rank 순서로 사며 첫 한도에서 멈춘다. rank 없으면 기존처럼 q 큰 순서. 한도: 일 300000 KST, 창 100000, 재고 250000, 잔고 4500000.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json, prices.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 100000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 2
+replaces: restock_v7@1

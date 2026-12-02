@@ -1,0 +1,11 @@
+name: forum_promo
+description: 포럼 홍보: 실제 재고·가격·등급·기한을 확인하고 첫 품목 다음에 임박 품목을 배치한다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [forum_promo_log.json]
+  identity: [shop]
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 13
+replaces: forum_promo@12

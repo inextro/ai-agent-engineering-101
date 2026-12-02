@@ -1,0 +1,11 @@
+name: sales_check
+description: 판매·재고·마을 수요를 점검하고 관측값을 기록한다. v4: 우리 가게의 kind=expire 원장 이벤트를 커서(exp_seq)로 이어 읽어 expired [{seq,sku,name,units,cost}]와 expired_cost_total을 반환한다. args 없음(시험용 events 선택).
+permission:
+  network: [market.ourolabs.ai]
+  write: [sales_check_state.json]
+  identity: [shop]
+  timeout: 150
+logic: logic.py
+test: test.py
+version: 4
+replaces: sales_check@3

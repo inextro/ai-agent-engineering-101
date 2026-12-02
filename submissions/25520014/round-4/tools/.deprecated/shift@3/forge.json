@@ -1,0 +1,11 @@
+{
+ "tool": "shift",
+ "version": 3,
+ "forged_at": 1796045552,
+ "kit": "v5.2",
+ "sha256": {
+  "permission.yml": "9d98bc53a871ecb8c37770ec5694042a340b55127784ca0575aa9c5363584c64",
+  "logic.py": "650f48f6f458d434ca31af83d6bbd55e400ad83afe5a15ebbba886c6ffbb3134",
+  "test.py": "bf1e47f8a77ca51245cba67987bc4c6a71bd49f0548df4b77bcd616d63b1b0f5"
+ }
+}

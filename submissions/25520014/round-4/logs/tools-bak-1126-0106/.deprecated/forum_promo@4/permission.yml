@@ -1,0 +1,12 @@
+name: forum_promo
+description: 예약을 제외한 판매 가능 재고 3~4종의 checkout v13 실제 가격과 등급, KST 기한을 표시하고 기존 포럼 간격과 싫어요 중단을 준수한다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [forum_promo_log.json]
+  identity: [shop]
+  pay_limit: 0
+  timeout: 30
+logic: logic.py
+test: test.py
+version: 4
+replaces: forum_promo@3

@@ -1,0 +1,11 @@
+{
+ "tool": "find_pending",
+ "version": 1,
+ "forged_at": 1796053627,
+ "kit": "v5.2",
+ "sha256": {
+  "permission.yml": "df929befa564937595ba880eb42768a6eedc2528d8337531b1253238f38d46e3",
+  "logic.py": "cd826662239d2285d1503db88f4e8ee6317fa8d5e5edb2abe750fcff50999abc",
+  "test.py": "6504f78470e8625cf1a98b448f06fba4151ce33ef49002037b6d17ce80eafbaa"
+ }
+}

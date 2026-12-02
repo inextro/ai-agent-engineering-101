@@ -1,0 +1,7 @@
+import logic
+def test(run,kit):
+ units=[{'unit_id':'tofu','sku':'G5c96ee78','product_name':'실큰두부','expires_at':200},{'unit_id':'greens','sku':'G159be1f8','product_name':'취나물','expires_at':100},{'unit_id':'water','sku':'G00b8acf0','product_name':'생수','expires_at':300},{'unit_id':'egg','sku':'Gab7c8b3d','product_name':'계란','expires_at':400}]
+ assert logic.pick('두부 있어요?',units,{})[0]['unit_id']=='tofu'
+ assert logic.pick('취나물 주세요',units,{})[0]['unit_id']=='greens'
+ assert logic.pick('물 있나요',units,{})[0]['unit_id']=='water'
+ assert logic.pick('계란 있어요?',units,{})[0]['unit_id']=='egg'

@@ -1,0 +1,11 @@
+{
+ "tool": "demand_inspect",
+ "version": 1,
+ "forged_at": 1795620426,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "536f42231e553ecce1af24aa3cfbb92fc047234af2c8d5ef312ed477cf559124",
+  "logic.py": "f1f098e7e6001b19a6c2c587015e0a4ce17c7238781c4854dff6213168a9aeb9",
+  "test.py": "01e3f0691695e820d692e1259a3d36dfe0432620a895a04385005db0bba70331"
+ }
+}

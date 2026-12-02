@@ -1,0 +1,10 @@
+name: board_rank
+description: 스코어보드 순위를 읽는다. GET /api/board 응답 전체를 도구 안에서 파싱해, shops 가운데 name이 inextro(kit.name)인 항목의 rank와 전체 가게 수만 돌려준다. args 없음. 반환: {rank, total, found}. rank 필드가 없으면 목록 순서(1부터)를 쓰고 rank_source에 적는다. 결과가 이상하면 status와 키 목록을 준다.
+permission:
+  network: [market.ourolabs.ai]
+  identity: [shop]
+  pay_limit: 0
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 1

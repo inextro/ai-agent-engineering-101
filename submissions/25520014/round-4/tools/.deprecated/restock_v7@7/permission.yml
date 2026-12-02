@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v7 v7 (할일 21 수정: 원장 join 기록에서 우리 이름(kit.name)으로 올라온 예전 URL도 우리 가게로 인정해 오늘 판매수입을 셈; 정산의 shop이 옛 trycloudflare 주소였음). 잔고 하한 4,400,000, 재고(원가) 400,000, 창 100,000, 일 순지출(KST 오늘 입고비 - 오늘 판매수입) 150,000. args: items=[{sku,q,mu,cr,cost,rank,settles_6h,stock}], dry_run(선택). 상위10은 목표 3개(6h 정산 50건 이상이면 5개)-stock, 11-20은 예측 q, SKU당 최대 6. rank 순서로 사며 첫 한도에서 멈춘다.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 100000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 7
+replaces: restock_v7@6

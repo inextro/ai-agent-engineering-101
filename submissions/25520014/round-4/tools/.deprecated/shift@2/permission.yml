@@ -1,0 +1,13 @@
+name: shift
+description: 할일 59/60: 고정 순찰 한 번. 입고창이면 ledger_sync->demand_forecast->food_floor->restock_v7->goods_demand_build->stock_planner->goods_buy(실구매), 아니면 sales_check->warranty_refund->price_engine->forum_promo->write_card. v2: 쓰기 권한을 각 단계의 합집합으로 확대하고, 구매 단계가 결제 후 실패하면 창 단계를 즉시 중단하며 'paid but not logged' 경보를 낸다. args 없음(시험용 _tools, now).
+permission:
+  network: [market.ourolabs.ai]
+  write: [prices.json, price_log.json, pe_state.json, card.json, sealed_sales.jsonl, sales_check_state.json, refund_log.json, forum_promo_log.json, ledger_cache.jsonl, ledger_cursor.json, board_cache.json, goods_demand.json, goods_plan.json, restock_log.json, goods_log.json, goods_equity.json, shift_state.json, notes.md, logs/ops.log, logs]
+  identity: [shop]
+  wallet: [sign, sign_jwt, pay]
+  pay_limit: 1500000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 2
+replaces: shift@1

@@ -1,0 +1,11 @@
+{
+ "tool": "write_card",
+ "version": 4,
+ "forged_at": 1796176324,
+ "kit": "v5.2",
+ "sha256": {
+  "permission.yml": "23c30710175b16d966a6c9d3dde648c8c21a5d70979f57e5b7e92aabfd3b72c5",
+  "logic.py": "44b8e21c2050fa771baa91c663f4193ed857218569a77a1f8702c981514cc18b",
+  "test.py": "c8dd152c5134dca87805de5eb458a7e87545f14dc558319300edeaa49c3105ed"
+ }
+}

@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v7 (할일 24): 상위10 목표 재고는 등급 A/B이고 만료 24시간 초과인 유닛만 센다(C·임박 유닛 제외). 목표 3개(6h 정산 50건 이상이면 5개)-그 재고, 11-20은 예측 q, SKU당 최대 6. 잔고 하한 4,400,000, 재고(원가) 400,000, 창 100,000, 일 순지출 150,000. args: items=[{sku,q,mu,cr,cost,rank,settles_6h,stock}], dry_run(선택).
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 120000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 8
+replaces: restock_v7@7

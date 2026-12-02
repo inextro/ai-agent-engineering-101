@@ -1,0 +1,34 @@
+{"ts": 1795664997, "buyer": null, "text": "사과 주세요", "quotes": [{"sku": "Ga1", "name": "홍옥 사과", "grade": "A", "price": 1250, "expires_h": 48.0}, {"sku": "Ga2", "name": "부사 사과", "grade": "B", "price": 1250, "expires_h": 48.0}, {"sku": "Ga3", "name": "청사과", "grade": "B", "price": 1250, "expires_h": 48.0}], "result": "quoted"}
+{"ts": 1795664997, "buyer": null, "text": "들기름 있어요?", "quotes": [], "result": "no_match"}
+{"ts": 1795664997, "buyer": null, "text": "그릭요거트 있나요", "quotes": [], "result": "no_match"}
+{"ts": 1795664997, "buyer": null, "text": "건취나물 주세요", "quotes": [], "result": "no_match"}
+{"ts": 1795664997, "buyer": null, "text": "한계란 20구", "quotes": [], "result": "no_match"}
+{"ts": 1795664997, "buyer": null, "text": "채소", "quotes": [], "result": "no_match"}
+{"ts": 1795664997, "buyer": null, "text": "구운계란 30구 주세요", "quotes": [{"sku": "Gb1", "name": "구운계란 30구", "grade": "B", "price": 1250, "expires_h": 48.0}], "result": "quoted"}
+{"ts": 1795664997, "buyer": null, "text": "과일", "quotes": [{"sku": "Ga1", "name": "홍옥 사과", "grade": "A", "price": 1250, "expires_h": 48.0}, {"sku": "Ga2", "name": "부사 사과", "grade": "B", "price": 1250, "expires_h": 48.0}, {"sku": "Ga3", "name": "청사과", "grade": "B", "price": 1250, "expires_h": 48.0}], "result": "quoted"}
+{"ts": 1795672206, "buyer": null, "text": "생수 330mL 20병 묶음이 지금도 실제 재고가 있나요?", "quotes": [{"sku": "G81ed2825", "name": "몽베스트 생수 무라벨 330mLx20병", "grade": "B", "price": 2185, "expires_h": 100.0}], "result": "quoted"}
+{"ts": 1795672206, "buyer": null, "text": "동서 둥굴레차 50T 60g", "quotes": [{"sku": "Gt1", "name": "동서 보리 둥굴레차 티백 50T", "grade": "B", "price": 1250, "expires_h": 100.0}], "result": "quoted"}
+{"ts": 1795672206, "buyer": null, "text": "한상궁 총각김치 2kg", "quotes": [{"sku": "Gk1", "name": "총각김치 3kg", "grade": "B", "price": 1250, "expires_h": 100.0}], "result": "quoted"}
+{"ts": 1795672206, "buyer": null, "text": "들기름 있어요?", "quotes": [], "result": "no_match"}
+{"ts": 1795672206, "buyer": null, "text": "그릭요거트 있나요", "quotes": [], "result": "no_match"}
+{"ts": 1795672206, "buyer": null, "text": "한계란 20구", "quotes": [], "result": "no_match"}
+{"ts": 1795672206, "buyer": null, "text": "채소", "quotes": [], "result": "no_match"}
+{"ts": 1795680423, "buyer": "t", "text": "두부와 계란 주세요", "quotes": [{"sku": "Gtofu", "name": "두부 300g", "grade": "B", "price": 1250, "expires_h": 30.0}, {"sku": "Gegg", "name": "계란 10구", "grade": "B", "price": 1250, "expires_h": 30.0}], "result": "quoted"}
+{"ts": 1795680423, "buyer": "t", "text": "A나 B등급 과일 있어요?", "quotes": [], "result": "no_match"}
+{"ts": 1795680423, "buyer": "t", "text": "소량 과자, 대용량은 피함", "quotes": [{"sku": "Gsn2", "name": "과자 소포장", "grade": "B", "price": 1250, "expires_h": 30.0}], "result": "quoted"}
+{"ts": 1795680423, "buyer": "t", "text": "두부 보증 있어요?", "quotes": [{"sku": "Gtofu", "name": "두부 300g", "grade": "B", "price": 1250, "expires_h": 30.0}], "result": "quoted"}
+{"ts": 1795680423, "buyer": "t", "text": "두부 주세요", "quotes": [{"sku": "Gtofu", "name": "두부 300g", "grade": "B", "price": 1250, "expires_h": 30.0}], "result": "quoted"}
+{"ts": 1795781755, "buyer": null, "text": "두부와 사과 주세요", "quotes": [{"sku": "G1", "name": "사과", "grade": "B", "price": 1250, "expires_h": 50.0}, {"sku": "G2", "name": "두부", "grade": "A", "price": 1250, "expires_h": 50.0}], "result": "quoted", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1795781755, "buyer": null, "text": "사과 주세요", "quotes": [{"sku": "G1", "name": "사과", "grade": "B", "price": 1250, "expires_h": 50.0}], "result": "quoted", "matcher": "fallback", "llm_secs": 0.0}
+{"ts": 1795781755, "buyer": null, "text": "두부", "quotes": [{"sku": "G2", "name": "두부", "grade": "A", "price": 1250, "expires_h": 50.0}], "result": "quoted", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1795781755, "buyer": null, "text": "두유", "quotes": [], "result": "no_match", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1795839125, "buyer": "t", "text": "사과 주세요", "quotes": [{"sku": "G1", "name": "사과", "grade": "A", "price": 1250, "expires_h": 100.0}, {"sku": "G2", "name": "둥굴레차", "grade": "B", "price": 2500, "expires_h": 100.0}], "result": "quoted", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1795839125, "buyer": "t", "text": "둥굴레차로 할게요", "quotes": [{"sku": "G2", "name": "둥굴레차", "grade": "B", "price": 2500, "expires_h": 100.0}], "result": "quoted", "matcher": "followup", "llm_secs": null}
+{"ts": 1795839125, "buyer": "t", "text": "바나나 있어요", "quotes": [], "result": "no_match", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1795839125, "buyer": "t", "text": "사과", "quotes": [{"sku": "G1", "name": "사과", "grade": "A", "price": 1250, "expires_h": 100.0}], "result": "quoted", "matcher": "fallback", "llm_secs": 0.0}
+{"ts": 1795873863, "buyer": "b1", "text": "둥굴레차 주세요", "quotes": [{"sku": "G1", "name": "둥굴레차", "grade": "B", "price": 1250, "expires_h": 72.0}], "result": "quoted", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1795873863, "buyer": "b2", "text": "김치 있나요", "quotes": [], "result": "no_match", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1795873863, "buyer": "b3", "text": "쌀로 할게요", "quotes": [{"sku": "G2", "name": "쌀", "grade": "A", "price": 2500, "expires_h": 120.0}], "result": "quoted", "matcher": "followup", "llm_secs": null}
+{"ts": 1796020269, "buyer": "t", "text": "배추김치 찾습니다", "quotes": [{"sku": "K1", "name": "[호랑이김치] 포기김치 배추김치 2kg", "grade": "C", "price": 3750, "expires_h": 72.0}], "result": "quoted", "matcher": "llm", "llm_secs": 0.0}
+{"ts": 1796020269, "buyer": "t", "text": "C등급은 싫어요, 배추김치", "quotes": [], "result": "no_match", "matcher": "fallback", "llm_secs": null}
+{"ts": 1796020269, "buyer": "t", "text": "매트리스 사이즈 알려주세요", "quotes": [{"sku": "G1", "name": "퀸 매트리스 라텍스", "grade": "B", "price": 250000, "expires_h": null}], "result": "quoted", "matcher": "llm", "llm_secs": 0.0}

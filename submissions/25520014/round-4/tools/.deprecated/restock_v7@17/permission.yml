@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v17 (버그 수정, 규칙 2): 요청한 q를 그대로 주문(덮어쓰기 없음, 최대 6). 식품만, 유통 48시간 이하는 상위 10위 1개만, 마진 5% 미만 제외. 잔고 하한 3,000,000, 식품 재고 원가 250,000 상한, 창당 100,000, 하루 150,000(총지출 기준, 매출 차감 없음으로 더 엄격). args: items(각 {sku,q,cost,rank,price,shelf_hours}), dry_run.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 150000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 17
+replaces: restock_v7@16

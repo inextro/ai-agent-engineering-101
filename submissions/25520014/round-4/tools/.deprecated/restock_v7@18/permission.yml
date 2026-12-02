@@ -1,0 +1,8 @@
+name: restock_v7
+description: 식품 입고 안전 중지: 견적 실제 원가 및 120초 내 확정 보장이 검증될 때까지 송금하지 않음. args items, dry_run.
+permission:
+  timeout: 10
+logic: logic.py
+test: test.py
+version: 18
+replaces: restock_v7@17

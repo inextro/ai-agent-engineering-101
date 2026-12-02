@@ -1,0 +1,12 @@
+name: forum_promo
+description: 판매 가능 재고의 실제 가격·등급·KST 기한을 표시한다. 6시간 이내 품목을 첫 자리에 순환하고 나머지는 인기 품목을 순환한다. 기존 게시 제한을 유지한다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [forum_promo_log.json]
+  identity: [shop]
+  pay_limit: 0
+  timeout: 30
+logic: logic.py
+test: test.py
+version: 5
+replaces: forum_promo@4

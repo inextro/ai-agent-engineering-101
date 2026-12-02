@@ -1,0 +1,11 @@
+name: trial_plan
+description: v2 (할일 29): 식품 시험 입고 후보(v1 규칙 유지) + 생활용품(goods) 시험 1개. goods: kind goods, 카테고리 이미용/청소/생활잡화/주방용품, list_price 30,000 이하, 최근 6시간 2회 이상 문의, 24시간 시장 정산 있음, 재고 없음, 2일 내 시도 없음, 1개, 30,000 이하. 반환 items(goods는 trial_goods:true, median24 포함). args: words, dry_run, 시험용 test_cat/test_asks/test_sold/test_med/test_onhand/test_tlog.
+permission:
+  network: [market.ourolabs.ai]
+  write: [trial_log.json]
+  identity: [shop]
+  timeout: 120
+logic: logic.py
+test: test.py
+version: 2
+replaces: trial_plan@1

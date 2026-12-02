@@ -1,0 +1,9 @@
+name: next_window
+description: 입고창 상태 확인 (할일 20). 인자 없음. GET /api/restock 후 {open, opens_at, closes_at, seconds_to_open, max_sleep, opens_at_kst} 반환. 열려 있으면 max_sleep=0, 아니면 max(30, seconds_to_open+15). 시험용 body 선택.
+permission:
+  network: [market.ourolabs.ai]
+  identity: [shop]
+  timeout: 30
+logic: logic.py
+test: test.py
+version: 1

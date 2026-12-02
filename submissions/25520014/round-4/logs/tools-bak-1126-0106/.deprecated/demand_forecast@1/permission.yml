@@ -1,0 +1,7 @@
+name: demand_forecast
+description: 식품 수요 예측 계산의 검증된 구성 요소. 아직 주인의 7·8단계 명세가 없어 입고 권고는 내지 않는다. args: {mode:'components', n, category_rate, multipliers:[{m,seconds}], ours, market, sellers}.
+permission:
+  timeout: 10
+logic: logic.py
+test: test.py
+version: 1

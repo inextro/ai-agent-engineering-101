@@ -1,0 +1,11 @@
+{
+ "tool": "restock_v7",
+ "version": 15,
+ "forged_at": 1795878566,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "af69209d57a5ced08911437744c211abd2354e3bdcfa52390c33383229a38480",
+  "logic.py": "07bdd19e2ab13ef384c60f1cb096849668e8163633afefef330a31cb794f8bd1",
+  "test.py": "8d25adce43bd59e4b6a888968e6f45367d2bd4fc7b5775e6315966ae250bfe57"
+ }
+}

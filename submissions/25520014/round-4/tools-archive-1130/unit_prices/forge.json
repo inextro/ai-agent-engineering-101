@@ -1,0 +1,11 @@
+{
+ "tool": "unit_prices",
+ "version": 4,
+ "forged_at": 1795967508,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "bab5fce612af3a15227047746b495516b7b14e9eaff1a083c90758f43a5c1e4a",
+  "logic.py": "9fa53e48bc4c3f33e4dddece292231e67c08fabfa26950ec5f0e276bd8313bd8",
+  "test.py": "8a9169697a43d5a298aa029dd5b8fd907af767a1c3ca6e36ee03543614dca8b4"
+ }
+}

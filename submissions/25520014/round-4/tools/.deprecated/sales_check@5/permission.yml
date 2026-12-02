@@ -1,0 +1,11 @@
+name: sales_check
+description: v5 (할일 33): v4 + 우리 가게의 봉인된 정산({order,shop,sealed})을 GET /api/ledger/sealed?seq=n 으로 열어 정산 데이터로 집계하고 sealed_sales.jsonl에 캐시(seq당 1회 조회). 실패한 seq는 다음 실행에서 재시도. 다른 가게의 봉인 항목은 건너뜀. args 없음(시험용 events, settle_events, sealed_stub).
+permission:
+  network: [market.ourolabs.ai]
+  write: [sales_check_state.json, sealed_sales.jsonl]
+  identity: [shop]
+  timeout: 150
+logic: logic.py
+test: test.py
+version: 5
+replaces: sales_check@4

@@ -1,0 +1,11 @@
+{
+ "tool": "customer_checkout",
+ "version": 7,
+ "forged_at": 1795584954,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "be019034a58531236d81daeb4d2982a5e9754d7bf5d06603d30da3e3d0215d45",
+  "logic.py": "e4e6e67591c61f4c8cc6c005711a197c0c84017a7072bd17ff567f3ea4f20f13",
+  "test.py": "a290bcf845fefb8a199bbff6b34db9ff1d91753b4745fa64444b417370489de9"
+ }
+}

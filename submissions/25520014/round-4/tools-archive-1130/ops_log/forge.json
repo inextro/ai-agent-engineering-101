@@ -1,0 +1,11 @@
+{
+ "tool": "ops_log",
+ "version": 1,
+ "forged_at": 1795614538,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "f01335b1bdd01e8ce9e7ccda7041db0cdd957bc4bcdb8473f65b035b5410fc61",
+  "logic.py": "52a8235b8bf1b79b0dd1c9b0219586b86a833050b7e84d0037bc003fbd7fcf74",
+  "test.py": "acb379373fef977c28f23a70e68bddc7d85406db2016e84f14a86768f487aba1"
+ }
+}

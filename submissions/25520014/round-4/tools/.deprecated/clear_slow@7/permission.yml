@@ -1,0 +1,11 @@
+name: clear_slow
+description: v7: 느린 재고 SKU 가격 인하. 절대 인상 안 함. 버그 수정: 원장 읽기가 20쪽(1만 건)에서 끊겨 after=9000이면 최근 정산에 못 닿아 중앙값 None, 상위20 비어 큰 폭 인하를 제안함. 최대 100쪽까지 읽음. args: after(기본 9000), apply(기본 true), 시험용 units/settles/prices/now.
+permission:
+  network: [market.ourolabs.ai]
+  write: [prices.json, price_log.json, logs/ops.log]
+  identity: [shop]
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 7
+replaces: clear_slow@6

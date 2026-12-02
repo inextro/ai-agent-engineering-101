@@ -1,0 +1,11 @@
+{
+ "tool": "forum_promo",
+ "version": 9,
+ "forged_at": 1795781154,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "a2be5a4019fee5154fc2c4b2568b12a101c8c4cbaaa5c9b6fa809ca9f2af5bac",
+  "logic.py": "2b209a704a5402887d2b543ca9ca4ddea6ad80ee0abaa6f80c64d0de4a5be923",
+  "test.py": "3aba65972a801c097e037f1d015b4ec31e98ee66d8408a0373014db7bde2e4f0"
+ }
+}

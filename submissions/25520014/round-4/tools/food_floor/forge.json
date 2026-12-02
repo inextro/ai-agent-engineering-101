@@ -1,0 +1,11 @@
+{
+ "tool": "food_floor",
+ "version": 2,
+ "forged_at": 1796004613,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "379cf48eb4b2d92b46fdebfb9033c63cd147ea016f29460643111728d8cc8537",
+  "logic.py": "ced78895c84ca279f21c1130640ff50f1d9abc23538321aac33a6ded92ad4336",
+  "test.py": "60a39b3bd27fa9fbb940b5a975ada80a7b90f043b2b6650651b285023f5ed84f"
+ }
+}

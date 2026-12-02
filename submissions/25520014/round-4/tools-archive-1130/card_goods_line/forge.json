@@ -1,0 +1,11 @@
+{
+ "tool": "card_goods_line",
+ "version": 1,
+ "forged_at": 1796000830,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "7ed7b38def46de7f195b2b1b393620a592a00f3bd6a5d1361870f69429ebbe05",
+  "logic.py": "120efdac40fd2ed3758c6da4adc0349b4e12aba0b7b8155dbf58e464738d19c1",
+  "test.py": "1a525a59274e0c627361674ae147376514e5e8745c6a8951407fcf228fe7db58"
+ }
+}

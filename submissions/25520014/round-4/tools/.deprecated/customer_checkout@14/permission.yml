@@ -1,0 +1,13 @@
+name: customer_checkout
+description: A2A 상품 문의. 선기한 유닛을 예약하고 4시간 미만은 원가 아래 할인, 그 외 실제 유닛 원가 하한을 적용한다. v14: 일치 상품이 없거나 재고 0이면 missing_requests.jsonl에 {ts,buyer,text,sku|null} 한 줄을 추가한다(가격·흐름은 그대로).
+permission:
+  network: [market.ourolabs.ai]
+  write: [checkout_reservations.json, missing_requests.jsonl]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 14
+replaces: customer_checkout@13

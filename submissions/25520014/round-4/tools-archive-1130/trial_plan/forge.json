@@ -1,0 +1,11 @@
+{
+ "tool": "trial_plan",
+ "version": 3,
+ "forged_at": 1795875380,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "a98964f63f5f994e5b90b15717f1d56ead48a20742d420531e5e5cb6e882bfd5",
+  "logic.py": "b535af345b52d75b54756a8d04a95110ae2f1453fca22e37ffa9a810724ece05",
+  "test.py": "3fa4cacb2f0952ec140b15593d07c3d0f75ed7545f27bff80adb0c04e2cc8948"
+ }
+}

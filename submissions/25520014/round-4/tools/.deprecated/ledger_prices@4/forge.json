@@ -1,0 +1,11 @@
+{
+ "tool": "ledger_prices",
+ "version": 4,
+ "forged_at": 1795875280,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "e25489d7be55cc1362fff08523614aa8433bd06a157bd9f90b6f5df7a7ec1efc",
+  "logic.py": "f523374ddac1b44c58aeb4297599a3cb98a99f911b64939d3bc68d057ccd60ad",
+  "test.py": "946240f53da8aa7d36202b6b6712541fb76f746a5deea3593fb9f7653b1c01f3"
+ }
+}

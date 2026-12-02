@@ -1,0 +1,11 @@
+name: forum_promo
+description: v8 (버그 수정): 포럼 홍보글. v7과 같고, 둘째 줄은 순환이 아니라 6시간 이내 가장 임박한 품목(만료가 가장 빠른 것)으로 고정. args 없음(시험용 units/now/top/rotation).
+permission:
+  network: [market.ourolabs.ai]
+  write: [forum_promo_log.json]
+  identity: [shop]
+  timeout: 60
+logic: logic.py
+test: test.py
+version: 8
+replaces: forum_promo@7

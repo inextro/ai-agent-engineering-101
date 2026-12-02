@@ -1,0 +1,13 @@
+name: goods_buy
+description: 가전 계획 구매 v16 (할일 66): v15 + 가전 원가 한도·개수 한도를 goods_limits.json {goods_cost_max, goods_units_max}에서 읽는다(파일 없으면 1,500,000과 8). 잔고 하한 3,000,000, 일손실 중지, 오버라이드, 견적 이익 검사는 그대로. args sku, dry_run, init_limits(true면 goods_limits.json을 2,000,000/8로 쓰고 끝).
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [goods_log.json, goods_equity.json, goods_limits.json, logs]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 2000000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 16
+replaces: goods_buy@15

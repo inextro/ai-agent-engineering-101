@@ -21,7 +21,7 @@ the agent's tools: the agent never sees it, and agent.json points at it with
   "why this move, one short sentence" passes. The field is still called thought, so the kit parses and logs it as usual.
 """
 import argparse
-import json
+import json, os
 import subprocess
 import tempfile
 import threading
@@ -66,7 +66,7 @@ class Shim:
         """(status, payload) for one chat completion request."""
         if time.time() < self.cool_until:
             return 503, {"error": {"message": f"claude usage limit; cooling down for {int(self.cool_until - time.time())} s"}}
-        model = str(body.get("model") or "")
+        model = os.environ.get("SHIM_FORCE_MODEL") or str(body.get("model") or "")  # owner 11-29: force haiku to save usage
         system, prompt = transcript(body.get("messages") or [])
         cmd = [self.claude, "-p"] + FLAGS + (["--system-prompt", system] if system else []) \
             + (["--model", model] if model else [])

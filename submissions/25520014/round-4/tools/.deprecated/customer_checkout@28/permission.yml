@@ -1,0 +1,13 @@
+name: customer_checkout
+description: 고객 상품 문의와 비공개 결제서, 가전 72시간 보증. 견적 예약 파일 쓰기 권한 수정. args text, task_id, claimed_from.
+permission:
+  network: [market.ourolabs.ai, 127.0.0.1]
+  write: [missing_requests.jsonl, checkout_reservations.json, last_options.json, checkout_log.jsonl, logs/ops.log]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 28
+replaces: customer_checkout@27

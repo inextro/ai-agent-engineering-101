@@ -1,0 +1,13 @@
+name: restock_v7
+description: 식품 입고 v7 v14 (규칙 1 수정): v13과 같고 BAL_FLOOR만 4,000,000에서 3,000,000(주인 긴급선)으로 변경. args: items, dry_run.
+permission:
+  network: [market.ourolabs.ai, rpc-testnet.maroo.io]
+  write: [restock_log.json, trial_log.json, sealed_sales.jsonl]
+  identity: [shop]
+  wallet: [pay]
+  pay_limit: 150000
+  timeout: 180
+logic: logic.py
+test: test.py
+version: 14
+replaces: restock_v7@13

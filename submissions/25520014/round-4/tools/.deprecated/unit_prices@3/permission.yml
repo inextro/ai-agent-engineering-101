@@ -1,0 +1,10 @@
+name: unit_prices
+description: v3 (버그 수정): 정확한 SKU의 재고 등급·원가·만료와 checkout 방식 가격을 확인한다. 만료가 없는 유닛(가전)은 left_h null, 가격은 max(기준가, 원가x1.01+210). prices.json에 SKU가 없으면 유닛 원가x1.25 기준가로 계산하고 base_src에 'cost125'라고 적는다. args: sku
+permission:
+  network: [market.ourolabs.ai]
+  identity: [shop]
+  timeout: 30
+logic: logic.py
+test: test.py
+version: 3
+replaces: unit_prices@2

@@ -1,0 +1,11 @@
+name: inventory_report
+description: 재고 유닛 및 현재 고객 결제와 같은 가격·등급·기한을 보고한다.
+permission:
+  network: [market.ourolabs.ai]
+  write: [inventory_report.json]
+  identity: [shop]
+  timeout: 30
+logic: logic.py
+test: test.py
+version: 3
+replaces: inventory_report@2

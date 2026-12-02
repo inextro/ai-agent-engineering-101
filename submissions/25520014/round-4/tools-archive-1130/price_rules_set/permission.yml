@@ -1,0 +1,8 @@
+name: price_rules_set
+description: 할일 37: price_rules.json을 쓴다. args: rules(객체, 선택; 없으면 기본값: food_default 0.95, food_grade_c 0.90, 할일30 SKU 8개 mult 1.08 until 2026-11-29T05:52:00 KST). 쓴 내용을 반환.
+permission:
+  write: [price_rules.json]
+  timeout: 30
+logic: logic.py
+test: test.py
+version: 1

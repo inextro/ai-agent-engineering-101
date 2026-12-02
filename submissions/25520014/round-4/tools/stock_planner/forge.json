@@ -1,0 +1,11 @@
+{
+ "tool": "stock_planner",
+ "version": 1,
+ "forged_at": 1796004486,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "f9daeea4c950996ecbb3c165528ba61144082ad57496b9548036b7974a66d870",
+  "logic.py": "65e765c15e6af509d19a635721ba97644e2a51e82f4353c66a8c9abfa0ab169d",
+  "test.py": "aff62e2eae4869e7ad0616f1fa711b22052d4adc79693358f7b5f5534ffe6acf"
+ }
+}

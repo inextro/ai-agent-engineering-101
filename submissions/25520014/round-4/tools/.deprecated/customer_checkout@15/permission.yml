@@ -1,0 +1,13 @@
+name: customer_checkout
+description: A2A 상품 문의 v15: 불용어 제외, 범주 별칭(과일, 간편식, 차, 반찬, 계란) 확장, 맞는 상품이 여럿이면 서로 다른 SKU 최대 3개 견적(checkout_jwt 목록). 가격과 흐름은 v14 그대로. 일치 없음이면 missing_requests.jsonl 기록.
+permission:
+  network: [market.ourolabs.ai]
+  write: [checkout_reservations.json, missing_requests.jsonl]
+  identity: [shop]
+  wallet: [sign_jwt]
+  timeout: 60
+  handles: [a2a]
+logic: logic.py
+test: test.py
+version: 15
+replaces: customer_checkout@14

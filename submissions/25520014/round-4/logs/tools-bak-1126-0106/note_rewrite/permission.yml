@@ -1,0 +1,8 @@
+name: note_rewrite
+description: notes.md를 지정된 상태·위임 규칙·최근 판단으로 통째로 갱신한다. args: status, rules, judgments(최대 5개 문자열).
+permission:
+  write: [notes.md, notes.md.tmp]
+  timeout: 10
+logic: logic.py
+test: test.py
+version: 1

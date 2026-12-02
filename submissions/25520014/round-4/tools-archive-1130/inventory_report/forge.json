@@ -1,0 +1,11 @@
+{
+ "tool": "inventory_report",
+ "version": 3,
+ "forged_at": 1795933907,
+ "kit": "v5.1",
+ "sha256": {
+  "permission.yml": "cd9a379ba98f68d1e70a8167b4d3ba60e67329777b86ef984c1b5234a16a72e6",
+  "logic.py": "480f86ff0142b2029fc3d788bc84e6bc6b81fd7d20e867554510f9d0db484c92",
+  "test.py": "e30c1582dbffc9be18da9ae82eb8479cb5f9f19ddf0bde0566fc13098add2336"
+ }
+}
