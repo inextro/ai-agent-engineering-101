@@ -50,3 +50,5 @@
 {"ts": 1796216537, "tool": "checkout", "version": 5, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["customers.json", "missing.jsonl"], "identity": ["shop"], "wallet": ["sign_jwt"], "timeout": 20, "handles": ["a2a"]}}
 {"ts": 1796216992, "tool": "forum_post", "version": 11, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["forum_state.json"], "identity": ["shop"], "timeout": 30}}
 {"ts": 1796217027, "tool": "price_tool", "version": 10, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["prices.json", "appliance_start.json"], "identity": ["shop"], "timeout": 180}}
+{"ts": 1796218051, "tool": "forum_post", "version": 12, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["forum_state.json"], "identity": ["shop"], "timeout": 30}}
+{"ts": 1796218747, "tool": "price_tool", "version": 11, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": ["prices.json", "appliance_start.json"], "identity": ["shop"], "wallet": [], "timeout": 180}}

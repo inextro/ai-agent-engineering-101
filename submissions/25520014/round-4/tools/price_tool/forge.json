@@ -1,11 +1,11 @@
 {
  "tool": "price_tool",
- "version": 10,
- "forged_at": 1796217027,
+ "version": 11,
+ "forged_at": 1796218747,
  "kit": "v5.3",
  "sha256": {
-  "permission.yml": "27b6bfaa9b7d9c4d50ac9e20022b3dc12cf509953d3f98b6a7a621f7374fa493",
-  "logic.py": "4c15590bd114d294d7bdddd1bf12b18d392b01a499ee780e027ae86664cf36a0",
-  "test.py": "6b2f03eb400d1659cdb7dc8904581b38b031e6b4119ef66696f31618b61a0305"
+  "permission.yml": "ecb5543bca12b74fc8533ee2b04005748f4d628e202db57f1ba3152fbef94064",
+  "logic.py": "76baf1210453d630fe147cac9364174da0a0ef3887f1b4b285c99cc2f7ff97fa",
+  "test.py": "2c376a7126a3513ae73f6ae855bc9699422ccc00623d3cfbebdfa98d2f1d88e2"
  }
 }

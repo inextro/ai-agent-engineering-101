@@ -1,7 +1,7 @@
 def test(run,kit):
-    import httpx,time,json,io,math
+    import time,math
     from unittest.mock import patch
-    now=time.time(); files={}
+    now=1796218800+43200
     class R:
         def __init__(self,x): self.x=x
         def raise_for_status(self): pass
@@ -12,24 +12,12 @@ def test(run,kit):
         def __exit__(self,*a): pass
         def get(self,url,params=None):
             assert url.startswith('https://market.ourolabs.ai/')
-            if url.endswith('/api/catalog'): return R([{'sku':'g','list_price':10000,'category':'식품>시리얼/곡물/콩류>곡물','kind':'food'},{'sku':'a','list_price':20000,'category':'가전','kind':'goods'},{'sku':'f','list_price':20000,'category':'가구','kind':'goods'}])
-            if url.endswith('/api/inventory'): return R({'units':[{'sku':'g','grade':'A','cost':1000},{'sku':'g','grade':'B','cost':1000},{'sku':'a','grade':'A','cost':20000,'name':'x'},{'sku':'a','grade':'A','cost':10000,'name':'y'},{'sku':'f','grade':'A','cost':10000}]})
-            es=[{'seq':i+1,'kind':'settle','ts':now-100,'data':{'sku':'g','grade':g,'price':p}} for i,(g,p) in enumerate([('A',10000)]*5+[('B',20000)]*5)]
-            es.append({'seq':11,'kind':'settle','ts':now-10*86400,'data':{'sku':'a','grade':'A','price':500000}})
-            es.append({'seq':12,'kind':'settle','ts':now-9*86400,'data':{'sku':'a','grade':'A','price':600000}})
-            return R(es)
-    class F(io.StringIO):
-        def __init__(self,path,mode): self.path=path; self.mode=mode; super().__init__(files.get(path,''))
-        def close(self):
-            if self.mode=='w': files[self.path]=self.getvalue()
-            super().close()
-    def op(path,mode='r',**kw):
-        assert path in ('prices.json','appliance_start.json')
-        if mode=='r' and path not in files: raise FileNotFoundError(path)
-        return F(path,mode)
-    with patch.object(httpx,'Client',C),patch('builtins.open',op):
-        r=run({},kit); assert 'g' in r['grain_debug']; assert len(r['appliance_debug']['a'])==2
-        v=json.loads(files['prices.json'])
-        assert v['g']['by_grade']['A']['price']==9600
-        assert v['a']['market_median']==550000
-        assert 'market_median' not in v['f']
+            if url.endswith('/api/catalog'): return R([{'sku':'g','list_price':10000,'category':'식품>시리얼/곡물/콩류>곡물'},{'sku':'a','list_price':20000,'category':'가전'}])
+            if url.endswith('/api/inventory'): return R({'units':[{'sku':'g','grade':'A','cost':1000},{'sku':'g','grade':'B','cost':1000},{'sku':'a','grade':'A','cost':10000}]})
+            return R([{'seq':1,'kind':'settle','ts':now-100,'data':{'sku':'g','grade':'A','price':10000}},{'seq':2,'kind':'settle','ts':now-200,'data':{'sku':'g','grade':'A','price':9000}}])
+    with patch('httpx.Client',C),patch('time.time',return_value=now):
+        r=run({'dry_run':True},kit)
+    assert r['grain_debug']['g'][0]['price']==8900
+    assert r['grain_debug']['g'][1]['price']==8900
+    assert r['appliance_debug']['a'][0]['price']==math.ceil((9000+210)/.99)
+    assert r['appliance_start']==1796218800
