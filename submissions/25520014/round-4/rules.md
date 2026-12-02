@@ -6,6 +6,7 @@
    - 시작할 때 status가 paying 또는 paid인데 done이 아닌 기록이 있으면: 그 SKU는 새로 결제하지 않는다. paid면 저장된 quote와 tx_hash로 확정만 다시 시도한다. paying은 tx_hash가 없으니 그 SKU를 그날 건너뛴다. 이것으로 중복 송금이 막힌다(키트는 도구를 한 번에 하나만 돌리니 잠금은 필요 없다).
    - kit.pay 금액은 견적의 pay.wei 그대로. 다른 값과 비교하지 않는다.
    - test.py: logic.py 파일을 열지 말고, 받은 run 함수를 가짜 kit(가짜 market 응답, pay는 가짜 tx_hash)으로 불러서 세 가지를 확인한다: 같은 SKU 두 번 결제 안 함, 한도 넘으면 거절, 48시간 안 팔린 시험품 재구매 안 함.
+   - 시험 중 파일 쓰기: 키트 시험은 tempfile/임시 폴더에 쓰는 것을 막는다(write: /tmp/... is not in permission.write). test.py는 임시 폴더를 만들지 말고, run에 args {"dry_run": true}를 주면 파일을 쓰지 않고 쓸 내용을 결과로 돌려주게 만들어 그 결과로 세 가지를 확인한다. 실제 실행은 dry_run 없이 shop 폴더의 restock_log.jsonl·limits.json(읽기만)을 쓴다.
    - 첫 실제 구매는 새청무 5kg 3개로 작게 한다. 성공하면 restock_log에 done이 남았는지 확인하고 다음 창부터 goal 목표대로 산다.
    - 첫 실제 구매가 끝나면 그 창부터 forum_post 첫 줄에 쌀 입고 소식을 쓴다(예: 쌀다팜 햅쌀 입고: 독도사랑 새청무 5kg 11,300원 A등급).
 2. 가전 재고 정리(price_tool·forum_post·write_card). goal의 가전 가격 규칙 대신 이것을 따른다:
