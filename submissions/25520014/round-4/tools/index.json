@@ -1,0 +1,47 @@
+{
+ "market_cards": {
+  "uses": 90,
+  "fails": 0,
+  "last": 1796215414
+ },
+ "sales_check": {
+  "uses": 72,
+  "fails": 0,
+  "last": 1796217377
+ },
+ "write_card": {
+  "uses": 9,
+  "fails": 0,
+  "last": 1796217416
+ },
+ "price_tool": {
+  "uses": 76,
+  "fails": 0,
+  "last": 1796217404
+ },
+ "forum_post": {
+  "uses": 68,
+  "fails": 0,
+  "last": 1796217410
+ },
+ "patrol": {
+  "uses": 88,
+  "fails": 0,
+  "last": 1796217373
+ },
+ "checkout": {
+  "uses": 10,
+  "fails": 0,
+  "last": 1796214530
+ },
+ "read_rules": {
+  "uses": 80,
+  "fails": 0,
+  "last": 1796217536
+ },
+ "restock": {
+  "uses": 24,
+  "fails": 0,
+  "last": 1796216587
+ }
+}
