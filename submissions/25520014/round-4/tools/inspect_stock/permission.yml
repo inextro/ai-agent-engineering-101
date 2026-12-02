@@ -1,9 +1,0 @@
-name: inspect_stock
-description: 재고와 카탈로그의 첫 상품 구조를 읽는 진단 도구.
-permission:
-  network: [market.ourolabs.ai]
-  identity: [shop]
-  timeout: 20
-logic: logic.py
-test: test.py
-version: 1

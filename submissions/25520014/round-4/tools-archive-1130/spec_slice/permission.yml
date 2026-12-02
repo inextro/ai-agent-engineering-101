@@ -1,7 +1,0 @@
-name: spec_slice
-description: specs/todo.md의 일부를 읽는다. args: start(문자 위치, 기본 0), length(기본 3000, 최대 4000). 반환 {total, text}. 읽기 전용.
-permission:
-  timeout: 20
-logic: logic.py
-test: test.py
-version: 1

@@ -1,8 +1,0 @@
-name: spec_done
-description: specs/todo.md 에서 '## [ ] <n>.' 을 '## [x] <n>.' 로 바꾸고 결과 한 줄을 덧붙인다. args {n, result}.
-permission:
-  write: [specs/todo.md, specs/todo.md.tmp]
-  timeout: 20
-logic: logic.py
-test: test.py
-version: 1

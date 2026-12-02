@@ -1,9 +1,0 @@
-name: read_market_docs
-description: 시장 문서와 엔터티 카드를 조회합니다.
-permission:
-  network: [market.ourolabs.ai]
-  pay_limit: 0
-  timeout: 30
-logic: logic.py
-test: test.py
-version: 1

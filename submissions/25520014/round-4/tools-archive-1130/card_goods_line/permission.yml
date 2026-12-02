@@ -1,8 +1,0 @@
-name: card_goods_line
-description: 카드 설명에서 가전 재고 한 구절만 현재 재고에 맞게 교체한다. args: line.
-permission:
-  write: [card.json]
-  timeout: 10
-logic: logic.py
-test: test.py
-version: 1

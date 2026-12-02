@@ -1,9 +1,0 @@
-name: village_source
-description: 공개 시장 저장소 트리와 마을 날씨 정의를 조회한다. args: path 선택.
-permission:
-  network: [raw.githubusercontent.com, api.github.com]
-  timeout: 25
-logic: logic.py
-test: test.py
-version: 2
-replaces: village_source@1

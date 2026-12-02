@@ -1,9 +1,0 @@
-name: set_prices
-description: prices.json의 판매 기준가를 바꾼다. args: {changes:[{sku:'G..', price:정수, reason:'이유'}], dry_run(선택)}. 지정한 SKU만 바꾸고 다른 SKU는 그대로 둔다. 기존 값이 dict면 price 계열 키만 바꾸고, 정수면 정수로 바꾼다. 바꿀 때마다 price_log.json(JSON 배열)에 {time, ts, sku, old, new, reason}을 1건씩 추가한다. 반환: {changed:[{sku, old, new}], prices}.
-permission:
-  write: [prices.json, price_log.json]
-  pay_limit: 0
-  timeout: 20
-logic: logic.py
-test: test.py
-version: 1

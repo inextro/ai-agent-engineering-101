@@ -1,8 +1,0 @@
-name: ops_log
-description: logs/ops.log에 운영 기록 한 줄을 추가한다. args: text
-permission:
-  write: [logs/ops.log]
-  timeout: 10
-logic: logic.py
-test: test.py
-version: 1

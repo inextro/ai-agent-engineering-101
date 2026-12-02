@@ -1,7 +1,0 @@
-name: find_pending
-description: 읽기 전용으로 소유자 작업 파일의 미완료 제목을 반환한다.
-permission:
-  timeout: 10
-logic: logic.py
-test: test.py
-version: 1

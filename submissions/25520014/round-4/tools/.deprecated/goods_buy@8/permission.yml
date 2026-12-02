@@ -1,8 +1,0 @@
-name: goods_buy
-description: 가전 구매 안전 중지: 잔고·재고 분류·견적 확정 안전 검증을 수정할 때까지 결제하지 않는다. sku, median, dry_run 선택.
-permission:
-  timeout: 10
-logic: logic.py
-test: test.py
-version: 8
-replaces: goods_buy@7

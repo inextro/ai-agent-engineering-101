@@ -1,9 +1,0 @@
-name: village_source
-description: 공개 저장소 트리에서 파일을 검색하거나 해당 파이썬 파일의 날씨 정의를 조회한다. args: query 또는 path.
-permission:
-  network: [raw.githubusercontent.com, api.github.com]
-  timeout: 25
-logic: logic.py
-test: test.py
-version: 3
-replaces: village_source@2

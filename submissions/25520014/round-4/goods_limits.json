@@ -1,8 +1,0 @@
-{
- "goods_cost_max": 2000000,
- "goods_units_max": 8,
- "balance_floor": 2500000,
- "food_stock_max": 500000,
- "food_window_max": 100000,
- "food_day_max": 300000
-}

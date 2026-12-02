@@ -1,8 +1,0 @@
-name: goods_buy
-description: 가전 구매 안전 중지: 잔고·일손실·창당 수량 및 확정 검증을 완성할 때까지 송금하지 않는다. args: sku, dry_run.
-permission:
-  timeout: 10
-logic: logic.py
-test: test.py
-version: 10
-replaces: goods_buy@9

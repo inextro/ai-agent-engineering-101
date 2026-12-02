@@ -1,8 +1,0 @@
-name: village_source
-description: 공개 시장 저장소의 마을 날씨 정의만 조회한다. 인자 없음.
-permission:
-  network: [raw.githubusercontent.com]
-  timeout: 20
-logic: logic.py
-test: test.py
-version: 1

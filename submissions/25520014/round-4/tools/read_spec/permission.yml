@@ -1,8 +1,0 @@
-name: read_spec
-description: specs/todo.md 의 텍스트를 돌려준다. args 없음. 반환 {exists, text}.
-permission:
-  write: [specs/todo.md, specs/todo.md.tmp]
-  timeout: 20
-logic: logic.py
-test: test.py
-version: 1

@@ -1,8 +1,0 @@
-name: checkout_snapshot
-description: 기존 고객 결제 도구의 소스와 테스트를 안전한 백업 파일로 복사한다. 인자 없음.
-permission:
-  write: [checkout_backup_logic.py, checkout_backup_test.py]
-  timeout: 10
-logic: logic.py
-test: test.py
-version: 1
