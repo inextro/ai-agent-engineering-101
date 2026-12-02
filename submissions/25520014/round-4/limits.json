@@ -1,0 +1,7 @@
+{
+  "balance_floor": 2500000,
+  "grain_stock_max": 600000,
+  "day_buy_max": 400000,
+  "window_buy_max": 150000,
+  "trial_max": 200000
+}
