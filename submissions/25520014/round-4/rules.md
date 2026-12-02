@@ -1,6 +1,6 @@
 # 주인 지시 (위가 우선)
 
-1. restock을 지금 바로 실제로 사게 만든다(주인은 남은 작은 위험을 받아들인다. 완벽한 안전보다 오늘 구매가 먼저다). 힌트:
+1. restock을 실제로 사게 만든다. 힌트:
    - restock v2 코드를 바탕으로 한다. 차단만 하는 v3은 버린다.
    - 순서: 견적 받기 → restock_log.jsonl에 {sku, quote, wei, status:"paying"} 먼저 쓰기 → kit.pay → 같은 줄을 {tx_hash, status:"paid"}로 남기기 → 확정 POST → {status:"done"}.
    - 시작할 때 status가 paying 또는 paid인데 done이 아닌 기록이 있으면: 그 SKU는 새로 결제하지 않는다. paid면 저장된 quote와 tx_hash로 확정만 다시 시도한다. paying은 tx_hash가 없으니 그 SKU를 그날 건너뛴다. 이것으로 중복 송금이 막힌다(키트는 도구를 한 번에 하나만 돌리니 잠금은 필요 없다).
